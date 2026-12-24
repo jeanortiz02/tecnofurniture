@@ -36,7 +36,7 @@ export function UsersView({ initial }: { initial: ManagedUser[] }) {
       <Card className="py-1!">
         <ul className="divide-y divide-line">
           {users.map((user) => (
-            <li key={user.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
+            <li key={user.id} className="flex flex-wrap items-center gap-3 py-3 text-sm transition-colors duration-300 hover:bg-accent-soft/60">
               <span className="min-w-0 flex-1 break-words">
                 <span className="block font-semibold">{user.name}</span>
                 <span className="block text-xs text-fg-muted">{user.email}</span>

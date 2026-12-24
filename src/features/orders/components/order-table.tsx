@@ -7,7 +7,8 @@ import { SelectField, TextField } from "@/shared/ui/field";
 import { RowActions } from "@/shared/ui/row-actions";
 import { EmptyState } from "@/shared/ui/states";
 import { StatusBadge } from "@/shared/ui/status-badge";
-import { formatDate, statuses, type Order } from "@/features/workshop/data";
+import { formatDate, statuses, type Order, type Status } from "@/features/workshop/data";
+import { StatusSwitch } from "./status-switch";
 
 const statusOptions = [
   { value: "all", label: "Todos" },
@@ -19,9 +20,11 @@ type OrderTableProps = {
   onOpen?: (order: Order) => void;
   onEdit?: (order: Order) => void;
   onDelete?: (order: Order) => void;
+  /** Si se da, el estado se cambia desde la misma fila. */
+  onStatus?: (order: Order, status: Status) => void;
 };
 
-export function OrderTable({ orders, onOpen, onEdit, onDelete }: OrderTableProps) {
+export function OrderTable({ orders, onOpen, onEdit, onDelete, onStatus }: OrderTableProps) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
 
@@ -55,13 +58,13 @@ export function OrderTable({ orders, onOpen, onEdit, onDelete }: OrderTableProps
           }
         />
       ) : (
-        <div className="overflow-x-auto border border-line bg-surface shadow-soft">
+        <div className="overflow-x-auto border border-line bg-surface shadow-lift">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Órdenes de producción</caption>
-            <thead className="bg-surface-muted text-xs text-fg-muted">
+            <thead className="bg-espresso text-xs text-on-ink">
               <tr>
                 {["Orden", "Cantidad", "Entrega", "Estado"].map((heading) => (
-                  <th key={heading} scope="col" className={`px-3 py-3 font-semibold sm:px-4 ${heading === "Cantidad" || heading === "Entrega" ? "max-sm:hidden" : ""}`}>
+                  <th key={heading} scope="col" className={`px-3 py-3 font-semibold sm:px-4 ${heading === "Cantidad" || heading === "Entrega" ? "max-sm:hidden" : ""} ${heading === "Cantidad" ? "w-28 text-right" : ""}`}>
                     {heading}
                   </th>
                 ))}
@@ -74,16 +77,26 @@ export function OrderTable({ orders, onOpen, onEdit, onDelete }: OrderTableProps
             </thead>
             <tbody className="divide-y divide-line">
               {visible.map((order) => (
-                <tr key={order.code} className="transition-colors duration-300 hover:bg-accent-soft">
+                <tr
+                  key={order.code}
+                  // Con el ratón vale toda la fila; con teclado, el nombre de la orden.
+                  onClick={
+                    onOpen &&
+                    ((event) => {
+                      if (!(event.target as Element).closest("button, select, a, input")) onOpen(order);
+                    })
+                  }
+                  className={`group/row transition-colors duration-300 hover:bg-accent-soft ${onOpen ? "cursor-pointer" : ""}`}
+                >
                   <th scope="row" className="px-3 py-3 font-normal sm:px-4">
                     {onOpen ? (
                       <button type="button" onClick={() => onOpen(order)} className="group flex items-center gap-2 text-left">
                         <span>
-                          <span className="block font-semibold underline-offset-4 group-hover:underline">{order.product}</span>
+                          <span className="block font-semibold underline-offset-4 group-hover/row:text-accent group-hover/row:underline group-focus-visible:underline">{order.product}</span>
                           <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
                           <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
                         </span>
-                        <Icon name="arrow" className="size-4 text-accent" />
+                        <Icon name="arrow" className="size-4 text-accent transition-transform duration-300 ease-calm group-hover/row:translate-x-1.5" />
                       </button>
                     ) : (
                       <>
@@ -93,10 +106,14 @@ export function OrderTable({ orders, onOpen, onEdit, onDelete }: OrderTableProps
                       </>
                     )}
                   </th>
-                  <td className="whitespace-nowrap px-4 py-3 tabular-nums max-sm:hidden">{order.quantity} und</td>
+                  <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums sm:px-4 max-sm:hidden">{order.quantity} und</td>
                   <td className="px-3 py-3 tabular-nums sm:px-4 max-sm:hidden">{formatDate(order.due)}</td>
                   <td className="px-3 py-3 sm:px-4">
-                    <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>
+                    {onStatus ? (
+                      <StatusSwitch order={order} onChange={(status) => onStatus(order, status)} />
+                    ) : (
+                      <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>
+                    )}
                   </td>
                   {onEdit && onDelete && (
                     <td className="pr-2">

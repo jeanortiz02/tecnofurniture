@@ -62,7 +62,7 @@ function Detail() {
         <div className="overflow-x-auto border border-line bg-surface">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{reportTypes[report.type]}</caption>
-            <thead className="bg-surface-muted text-xs text-fg-muted">
+            <thead className="bg-espresso text-xs text-on-ink print:bg-none print:text-fg">
               <tr>
                 {report.columns.map((column) => (
                   <th key={column} scope="col" className="px-4 py-3">
@@ -73,7 +73,7 @@ function Detail() {
             </thead>
             <tbody className="divide-y divide-line">
               {report.rows.map((row, i) => (
-                <tr key={i}>
+                <tr key={i} className="even:bg-bg">
                   {row.map((value, j) => (
                     <td key={j} className="px-4 py-3">
                       {value || "—"}

@@ -18,7 +18,7 @@ export function OrdersView() {
   const manage = can("orders.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
-  const [reopening, setReopening] = useState("");
+  const [reopening, setReopening] = useState<{ code: string; to: "active" | "pending" }>({ code: "", to: "active" });
   const [openCode, setOpenCode] = useState("");
   const open = orders.find((order) => order.code === openCode);
   const edited = orders.find((order) => order.code === editing);
@@ -37,7 +37,7 @@ export function OrdersView() {
           <OrderDetail
             key={`${open.code}-${open.status}`}
             order={open}
-            onReopen={() => setReopening(open.code)}
+            onReopen={() => setReopening({ code: open.code, to: "active" })}
             onSave={(status) => {
               setStatus(open.code, status);
               show(`${open.code}: ${statuses[status].label}`);
@@ -46,6 +46,19 @@ export function OrdersView() {
         )}
         <OrderTable
           orders={orders}
+          onStatus={
+            can("orders.status")
+              ? (order, status) => {
+                  // Salir de «Terminada» puede sacar producto del inventario: se confirma.
+                  if (order.status === "done" && (status === "active" || status === "pending")) {
+                    setReopening({ code: order.code, to: status });
+                    return;
+                  }
+                  show(`${order.code}: ${statuses[status].label}`);
+                  setStatus(order.code, status);
+                }
+              : undefined
+          }
           onEdit={manage ? (order) => setEditing(order.code) : undefined}
           onDelete={manage ? (order) => setDeleting(order.code) : undefined}
           onOpen={can("orders.status") ? (order) => {
@@ -55,7 +68,7 @@ export function OrdersView() {
           } : undefined}
         />
       </div>
-      <ReopenDialog code={reopening} onClose={() => setReopening("")} />
+      <ReopenDialog {...reopening} onClose={() => setReopening({ code: "", to: "active" })} />
       {edited && <EditOrder order={edited} onClose={() => setEditing("")} />}
       <ConfirmDialog
         open={deleting !== ""}

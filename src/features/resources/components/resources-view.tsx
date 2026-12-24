@@ -52,7 +52,7 @@ export function ResourcesView() {
             <ul className="grid gap-3 lg:grid-cols-2">
               {assignments.map((item) => (
                 <li key={item.person} className="border border-line bg-surface shadow-soft">
-                  <div className="flex items-center justify-between gap-3 bg-linen py-2 pl-5 pr-2">
+                  <div className="flex items-center justify-between gap-3 border-t-4 border-t-accent bg-accent-soft py-2 pl-5 pr-2">
                     <p className="min-w-0">
                       <span className="block font-display text-lg leading-6">{orders.find((order) => order.code === item.code)?.product}</span>
                       <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
@@ -100,7 +100,7 @@ export function ResourcesView() {
                   {rows.length === 0 && <p className="py-3 text-sm text-fg-muted">La lista está vacía. Usa «Agregar».</p>}
                   <ul className="divide-y divide-line">
                     {rows.map(({ name, busy }) => (
-                      <li key={name} className="flex items-center gap-3 py-3 text-sm">
+                      <li key={name} className="flex items-center gap-3 py-3 text-sm transition-colors duration-300 hover:bg-accent-soft/60">
                         <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-accent-soft text-xs font-semibold text-accent">
                           {group.key === "person" ? initials(name) : <Icon name="machine" />}
                         </span>

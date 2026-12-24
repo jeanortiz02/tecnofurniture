@@ -124,6 +124,13 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
+/* Todo lo que se puede pulsar enseña la mano. */
+button:not(:disabled),
+select:not(:disabled),
+summary {
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

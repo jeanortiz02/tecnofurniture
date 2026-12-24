@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Button } from "@/shared/ui/button";
-import { Card } from "@/shared/ui/card";
 import { StatusBadge } from "@/shared/ui/status-badge";
 import { formatDate, statuses, type Order, type Status } from "@/features/workshop/data";
 
@@ -16,17 +15,18 @@ export function OrderDetail({ order, onSave, onReopen }: OrderDetailProps) {
   const [next, setNext] = useState<Status>(order.status);
 
   return (
-    <Card className="space-y-5">
-      <div className="flex items-start justify-between gap-3">
+    <div className="border border-accent/30 bg-surface shadow-lift">
+      <div className="flex items-start justify-between gap-3 bg-espresso p-5 text-on-ink">
         <div>
-          <p className="font-mono text-xs text-fg-muted">{order.code}</p>
+          <p className="font-mono text-xs text-caramel">{order.code}</p>
           <h3 className="font-display text-2xl">{order.product}</h3>
-          <p className="text-sm text-fg-muted">
+          <p className="text-sm text-on-ink-muted">
             {order.quantity} und · entrega {formatDate(order.due)}
           </p>
         </div>
         <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>
       </div>
+      <div className="bg-accent-soft p-5">
       {order.status === "done" && onReopen ? (
         <Button variant="secondary" icon="undo" onClick={onReopen}>
           Deshacer terminada
@@ -45,7 +45,7 @@ export function OrderDetail({ order, onSave, onReopen }: OrderDetailProps) {
             {choices.map((status) => (
               <label
                 key={status}
-                className="cursor-pointer border border-line px-3 py-3 text-center text-sm font-semibold transition-colors duration-300 hover:border-line-strong has-checked:border-primary has-checked:bg-accent-soft has-focus-visible:outline-2 has-focus-visible:outline-accent"
+                className="cursor-pointer border border-accent/25 bg-surface px-3 py-3 text-center text-sm font-semibold transition-colors duration-300 hover:border-accent has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
               >
                 <input type="radio" name="status" className="sr-only" checked={next === status} onChange={() => setNext(status)} />
                 {statuses[status].label}
@@ -58,6 +58,7 @@ export function OrderDetail({ order, onSave, onReopen }: OrderDetailProps) {
         </Button>
       </form>
       )}
-    </Card>
+      </div>
+    </div>
   );
 }

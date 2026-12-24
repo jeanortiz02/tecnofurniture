@@ -38,7 +38,7 @@ function Reports() {
         <Card className="py-1!">
           <ul className="divide-y divide-line">
             {reports.map((report) => (
-              <li key={report.id} className="flex items-center gap-3 py-3">
+              <li key={report.id} className="flex items-center gap-3 py-3 transition-colors duration-300 hover:bg-accent-soft/60">
                 <Link href={`/reportes/${report.id}`} className="group flex min-w-0 flex-1 items-center gap-4">
                   <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-accent-soft text-accent">
                     <Icon name="report" />

@@ -46,7 +46,7 @@ function Suppliers() {
           <ul className="grid gap-3 lg:grid-cols-2">
             {visible.map((item) => (
               <li key={item.id} className="min-w-0 border border-line bg-surface shadow-soft">
-                <div className="flex items-center justify-between gap-3 bg-linen py-2 pl-5 pr-2">
+                <div className="flex items-center justify-between gap-3 border-t-4 border-t-accent bg-accent-soft py-2 pl-5 pr-2">
                   <p className="min-w-0 break-words">
                     <span className="block font-display text-lg leading-6">{item.name}</span>
                     <span className="block text-xs text-fg-muted">{item.supplies}</span>

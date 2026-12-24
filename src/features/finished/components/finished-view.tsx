@@ -28,7 +28,7 @@ export function FinishedView() {
           {finished.length === 0 && <p className="text-sm text-fg-muted">Aún no hay productos en inventario.</p>}
           <ul className="divide-y divide-line">
             {finished.map((item) => (
-              <li key={item.code} className="flex items-center gap-3 py-3 text-sm">
+              <li key={item.code} className="flex items-center gap-3 py-3 text-sm transition-colors duration-300 hover:bg-accent-soft/60">
                 <span className="min-w-0 flex-1">
                   <span className="block font-semibold">{item.product}</span>
                   <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
