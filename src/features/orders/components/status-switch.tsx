@@ -14,7 +14,7 @@ export function StatusSwitch({ order, onChange }: { order: Order; onChange: (sta
       aria-label={`Estado de ${order.code}`}
       value={order.status}
       onChange={(event) => onChange(event.target.value as Status)}
-      className={`h-10 w-36 cursor-pointer border border-line px-2 text-xs font-semibold transition-colors duration-300 hover:border-line-strong max-sm:w-28 ${tones[statuses[order.status].tone]}`}
+      className={`h-10 w-28 cursor-pointer border border-line pl-3 text-xs font-semibold transition-colors duration-300 hover:border-line-strong ${tones[statuses[order.status].tone]}`}
     >
       {order.status === "late" && (
         <option value="late" disabled>
