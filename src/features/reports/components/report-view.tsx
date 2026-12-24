@@ -59,7 +59,7 @@ function Detail() {
       {report.rows.length === 0 ? (
         <EmptyState title="Sin datos" description="No había registros al generar este reporte." />
       ) : (
-        <div className="overflow-x-auto border border-line bg-surface">
+        <div className="overflow-x-auto border border-line bg-surface bg-sand">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">{reportTypes[report.type]}</caption>
             <thead className="bg-espresso text-xs text-on-ink print:bg-none print:text-fg">
@@ -73,7 +73,7 @@ function Detail() {
             </thead>
             <tbody className="divide-y divide-line">
               {report.rows.map((row, i) => (
-                <tr key={i} className="even:bg-bg">
+                <tr key={i}>
                   {row.map((value, j) => (
                     <td key={j} className="px-4 py-3">
                       {value || "—"}

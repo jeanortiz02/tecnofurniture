@@ -11,7 +11,7 @@ export function StatCard({ label, value, icon, featured = false }: StatCardProps
   return (
     <div
       className={`flex flex-col gap-6 p-5 shadow-soft transition-all duration-500 ease-calm hover:-translate-y-1 hover:shadow-lift ${
-        featured ? "bg-espresso text-on-ink" : "border border-accent/25 bg-accent-soft"
+        featured ? "bg-espresso text-on-ink" : "border border-accent/25 bg-surface bg-sand"
       }`}
     >
       <span className={`grid size-10 place-items-center ${featured ? "bg-on-ink/10 text-caramel" : "bg-walnut text-on-ink"}`}>

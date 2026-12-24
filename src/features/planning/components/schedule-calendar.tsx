@@ -47,7 +47,7 @@ export function ScheduleCalendar({
   const arrow = "grid size-10 place-items-center border border-on-ink/20 transition-colors duration-300 hover:bg-on-ink hover:text-ink";
 
   return (
-    <div className="border border-accent/30 bg-surface shadow-lift">
+    <div className="border border-accent/30 bg-surface bg-sand shadow-lift">
       <div className="flex items-center justify-between gap-3 bg-espresso p-4 text-on-ink">
         <button type="button" aria-label="Mes anterior" onClick={() => move(-1)} className={arrow}>
           <Icon name="back" className="size-4" />
@@ -106,7 +106,7 @@ export function ScheduleCalendar({
         })}
       </div>
 
-      <div className="space-y-4 border-t border-accent/20 bg-accent-soft p-4">
+      <div className="space-y-4 border-t border-accent/20 p-4">
         <SelectField
           id="schedule-order"
           label="Orden a programar"

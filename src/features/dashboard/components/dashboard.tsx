@@ -36,9 +36,11 @@ export function Dashboard() {
           {low.map((item) => (
             <StockMeter key={item.name} {...item} />
           ))}
-          <Link href="/inventario" className={buttonClass("ghost")}>
-            Ir al inventario
-          </Link>
+          <div className="flex justify-end">
+            <Link href="/inventario" className={buttonClass("secondary")}>
+              Ir al inventario <Icon name="arrow" className="size-4" />
+            </Link>
+          </div>
         </Card>
       )}
       <section className="space-y-3">

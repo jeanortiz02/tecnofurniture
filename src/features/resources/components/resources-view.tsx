@@ -51,11 +51,11 @@ export function ResourcesView() {
           ) : (
             <ul className="grid gap-3 lg:grid-cols-2">
               {assignments.map((item) => (
-                <li key={item.person} className="border border-line bg-surface shadow-soft">
-                  <div className="flex items-center justify-between gap-3 border-t-4 border-t-accent bg-accent-soft py-2 pl-5 pr-2">
+                <li key={item.person} className="border border-line bg-surface bg-sand shadow-soft">
+                  <div className="flex items-center justify-between gap-3 bg-walnut py-2 pl-5 pr-2 text-on-ink [&_button]:text-on-ink [&_button:hover]:bg-on-ink/15">
                     <p className="min-w-0">
                       <span className="block font-display text-lg leading-6">{orders.find((order) => order.code === item.code)?.product}</span>
-                      <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
+                      <span className="block font-mono text-xs text-on-ink/80">{item.code}</span>
                     </p>
                     {manage && <RowActions name={`la asignación de ${item.person}`} onEdit={() => setForm(item.person)} onDelete={() => setDeleting(item.person)} />}
                   </div>

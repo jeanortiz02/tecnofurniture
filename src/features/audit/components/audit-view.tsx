@@ -34,7 +34,7 @@ export function AuditView({ entries, page, hasMore }: { entries: AuditEntry[]; p
         <Card className="py-1!">
           <ul className="divide-y divide-line">
             {entries.map((entry) => (
-              <li key={entry.id} className="border-l-4 border-l-caramel py-3 pl-3 text-sm transition-colors duration-300 hover:bg-accent-soft/60">
+              <li key={entry.id} className="py-3 text-sm transition-colors duration-300 hover:bg-accent-soft/60">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3">
                   <p>
                     <span className="font-semibold">{entry.who}</span> · {actions[entry.action] ?? entry.action}

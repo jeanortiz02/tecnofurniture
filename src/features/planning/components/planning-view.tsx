@@ -37,7 +37,7 @@ export function PlanningView() {
               {agenda.map(([code, date]) => {
                 const order = orders.find((item) => item.code === code);
                 return (
-                  <li key={code} className="flex items-stretch border border-line bg-surface text-sm shadow-soft transition-shadow duration-300 hover:shadow-lift">
+                  <li key={code} className="flex items-stretch border border-line bg-surface bg-sand text-sm shadow-soft transition-shadow duration-300 hover:shadow-lift">
                     <p className="flex w-16 shrink-0 flex-col items-center justify-center bg-espresso py-3 text-on-ink">
                       <span className="sr-only">{formatDate(date)}</span>
                       <span aria-hidden className="font-display text-2xl leading-none tabular-nums">

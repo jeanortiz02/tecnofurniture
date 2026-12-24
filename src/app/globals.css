@@ -94,6 +94,16 @@
   background-image: linear-gradient(160deg, #fffdfa 0%, #f0e8dc 100%);
 }
 
+/* Tarjetas: de marfil a arena */
+@utility bg-sand {
+  background-image: linear-gradient(160deg, var(--surface) 35%, var(--accent-soft) 100%);
+}
+
+/* Menú lateral: blanco que baja hacia arena */
+@utility bg-sidebar {
+  background-image: linear-gradient(180deg, #ffffff 0%, var(--surface) 45%, var(--accent-soft) 100%);
+}
+
 @utility texture-grain {
   background-image: repeating-linear-gradient(
       92deg,

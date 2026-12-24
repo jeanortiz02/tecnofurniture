@@ -58,7 +58,7 @@ export function OrderTable({ orders, onOpen, onEdit, onDelete, onStatus }: Order
           }
         />
       ) : (
-        <div className="overflow-x-auto border border-line bg-surface shadow-lift">
+        <div className="overflow-x-auto border border-line bg-surface bg-sand shadow-lift">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Órdenes de producción</caption>
             <thead className="bg-espresso text-xs text-on-ink">

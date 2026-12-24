@@ -49,7 +49,7 @@ export function OrderWizard({ onCreate }: { onCreate?: (product: string, quantit
   }
 
   return (
-    <div className="mx-auto grid max-w-4xl border border-line bg-surface shadow-lift md:grid-cols-[15rem_1fr]">
+    <div className="mx-auto grid max-w-4xl border border-line bg-surface bg-sand shadow-lift md:grid-cols-[15rem_1fr]">
       <div className="bg-espresso p-5 text-on-ink sm:p-8">
         <Stepper
           steps={steps}

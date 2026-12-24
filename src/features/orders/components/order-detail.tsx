@@ -15,7 +15,7 @@ export function OrderDetail({ order, onSave, onReopen }: OrderDetailProps) {
   const [next, setNext] = useState<Status>(order.status);
 
   return (
-    <div className="border border-accent/30 bg-surface shadow-lift">
+    <div className="border border-accent/30 bg-surface bg-sand shadow-lift">
       <div className="flex items-start justify-between gap-3 bg-espresso p-5 text-on-ink">
         <div>
           <p className="font-mono text-xs text-caramel">{order.code}</p>
@@ -26,7 +26,7 @@ export function OrderDetail({ order, onSave, onReopen }: OrderDetailProps) {
         </div>
         <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>
       </div>
-      <div className="bg-accent-soft p-5">
+      <div className="p-5">
       {order.status === "done" && onReopen ? (
         <Button variant="secondary" icon="undo" onClick={onReopen}>
           Deshacer terminada

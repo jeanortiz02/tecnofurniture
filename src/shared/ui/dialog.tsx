@@ -34,7 +34,7 @@ export function ConfirmDialog({ open, title, description, confirmLabel, danger, 
         onClose();
       }}
       aria-labelledby={titleId}
-      className="m-auto w-[min(26rem,calc(100%-2rem))] border border-line bg-surface p-6 text-fg shadow-lift backdrop:bg-ink/60"
+      className="m-auto w-[min(26rem,calc(100%-2rem))] border border-line bg-surface bg-sand p-6 text-fg shadow-lift backdrop:bg-ink/60"
     >
       <h2 id={titleId} className="font-display text-2xl">
         {title}

@@ -9,7 +9,7 @@ App de gestión de producción para **Carpintería Los Pinos**. Muestrario en vi
 1. **Lo esencial.** Una acción principal por pantalla y poco texto.
 2. **Pasos cortos.** Máximo 3 pasos por tarea.
 3. **Respirar.** Mucho espacio en blanco; las tarjetas agrupan.
-4. **Materia con medida.** Textura y gradiente en portadas, navegación y un destacado; nunca detrás de datos.
+4. **Materia con gradientes.** Espresso y nogal en encabezados; menú lateral blanco (`bg-sidebar`) con la sección activa en nogal; arena (`bg-sand`) en tarjetas. Sin franjas de color en los bordes. La textura, nunca detrás de datos.
 5. **Accesible.** WCAG 2.1 AA, teclado y ningún estado solo por color.
 
 ## Logo
@@ -38,7 +38,7 @@ Tema claro único, con zonas oscuras espresso. No hay modo oscuro.
 
 | Recurso | Cómo | Dónde |
 |---|---|---|
-| Espresso | `bg-espresso` | Barra lateral, indicador destacado, cierre |
+| Espresso | `bg-espresso` | Encabezados, indicador destacado, cierre |
 | Nogal | `bg-walnut` | Barras de stock |
 | Lino | `bg-linen` | Fondos suaves |
 | Veta | `texture-grain` | Estados vacíos |

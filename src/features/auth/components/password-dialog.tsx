@@ -23,7 +23,7 @@ export function PasswordDialog({ onClose, onDone }: { onClose: () => void; onDon
         event.preventDefault();
         onClose();
       }}
-      className="m-auto w-[min(26rem,calc(100%-2rem))] border border-line bg-surface p-6 text-fg shadow-lift backdrop:bg-ink/60"
+      className="m-auto w-[min(26rem,calc(100%-2rem))] border border-line bg-surface bg-sand p-6 text-fg shadow-lift backdrop:bg-ink/60"
     >
       <form
         method="post"

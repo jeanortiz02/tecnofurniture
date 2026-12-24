@@ -5,7 +5,7 @@ import { Button } from "@/shared/ui/button";
 
 export function LoadingState({ label = "Cargando…" }: { label?: string }) {
   return (
-    <div role="status" className="space-y-3 border border-line bg-surface p-5">
+    <div role="status" className="space-y-3 border border-line bg-surface bg-sand p-5">
       <span className="sr-only">{label}</span>
       {["w-2/3", "w-full", "w-5/6", "w-1/2"].map((width) => (
         <div key={width} aria-hidden className={`h-4 animate-pulse bg-surface-muted ${width}`} />
