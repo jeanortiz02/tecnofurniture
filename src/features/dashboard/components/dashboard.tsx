@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
 import { OrderTable } from "@/features/orders/components/order-table";
-import { WorkloadChart } from "@/features/dashboard/components/workload-chart";
+import { WorkloadList } from "@/features/dashboard/components/workload-list";
 import { useWorkshop } from "@/features/workshop/store";
 import { buttonClass } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -46,7 +46,7 @@ export function Dashboard() {
           </div>
         </Card>
       )}
-      <WorkloadChart />
+      <WorkloadList />
       <section className="space-y-3">
         <h2 className="font-display text-xl">Órdenes abiertas</h2>
         <OrderTable orders={orders.filter((order) => order.status !== "done")} onOpen={(order) => router.push(`/ordenes/${order.code}`)} />

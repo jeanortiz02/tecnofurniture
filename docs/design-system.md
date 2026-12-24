@@ -116,7 +116,7 @@ Juego propio en `src/shared/icons.tsx`: retícula 24, trazo 1.5, extremos redond
 
 | Carpeta | Contiene |
 |---|---|
-| `dashboard` | Panel con indicadores, stock bajo y órdenes por persona (barras de nogal con etiqueta directa) |
+| `dashboard` | Panel con indicadores, stock bajo y órdenes por persona (cuántas tiene cada una y sus números, con enlace) |
 | `planning` | Calendario y agenda |
 | `orders` | Tabla, estado en la fila, pantalla de detalle con la asignación y asistente de 3 pasos |
 | `inventory` | Materiales: crear, editar y registrar entradas |
