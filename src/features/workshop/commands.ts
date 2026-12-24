@@ -137,11 +137,22 @@ const handlers: Record<string, Handler> = {
     const changes = { product: oneOf(c.product, products, "Producto"), quantity: int(c.quantity, "Cantidad"), due: date(c.due) };
     return { orders: s.orders.map((o) => (o === target ? { ...o, ...changes } : o)) };
   }],
-  "order.status": ["orders.status", (s, c) => {
+  "order.status": ["orders.status", (s, c, actor) => {
     const target = findOrder(s, c.code);
     // «Retrasada» la decide la fecha, no una persona.
     const status = oneOf(c.status, ["pending", "active", "done"] as const, "Estado");
-    return { orders: s.orders.map((o) => (o === target ? { ...o, status } : o)) };
+    const orders = s.orders.map((o) => (o === target ? { ...o, status } : o));
+    if (target.status !== "done" || status === "done") return { orders };
+    // Deshacer «Terminada»: también sale del inventario, y eso exige permiso sobre el inventario.
+    if (s.finished.some((f) => f.code === target.code) && !can(actor.role, "inventory.manage")) {
+      fail("Ya está en el inventario: pide a un supervisor que la deshaga.");
+    }
+    return {
+      orders,
+      finished: s.finished.filter((f) => f.code !== target.code),
+      // Sus recursos pudieron asignarse a otra orden: hay que volver a asignarlos.
+      assignments: s.assignments.filter((a) => a.code !== target.code),
+    };
   }],
   "order.remove": ["orders.manage", (s, c) => {
     const target = findOrder(s, c.code);

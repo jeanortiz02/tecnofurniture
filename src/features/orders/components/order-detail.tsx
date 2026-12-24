@@ -10,7 +10,9 @@ import { formatDate, statuses, type Order, type Status } from "@/features/worksh
 const choices: Status[] = ["pending", "active", "done"];
 
 /** Historia 3: abrir orden → nuevo estado. Monta con `key={order.code}`. */
-export function OrderDetail({ order, onSave }: { order: Order; onSave: (status: Status) => void }) {
+type OrderDetailProps = { order: Order; onSave: (status: Status) => void; onReopen?: () => void };
+
+export function OrderDetail({ order, onSave, onReopen }: OrderDetailProps) {
   const [next, setNext] = useState<Status>(order.status);
 
   return (
@@ -25,6 +27,11 @@ export function OrderDetail({ order, onSave }: { order: Order; onSave: (status: 
         </div>
         <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>
       </div>
+      {order.status === "done" && onReopen ? (
+        <Button variant="secondary" icon="undo" onClick={onReopen}>
+          Deshacer terminada
+        </Button>
+      ) : (
       <form
         className="space-y-4"
         onSubmit={(event) => {
@@ -50,6 +57,7 @@ export function OrderDetail({ order, onSave }: { order: Order; onSave: (status: 
           Guardar estado
         </Button>
       </form>
+      )}
     </Card>
   );
 }

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
 import { statuses } from "@/features/workshop/data";
+import { ReopenDialog } from "@/features/orders/components/reopen-dialog";
 import { EditOrder } from "@/features/orders/components/edit-order";
 import { OrderDetail } from "@/features/orders/components/order-detail";
 import { OrderTable } from "@/features/orders/components/order-table";
@@ -17,6 +18,7 @@ export function OrdersView() {
   const manage = can("orders.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
+  const [reopening, setReopening] = useState("");
   const [openCode, setOpenCode] = useState("");
   const open = orders.find((order) => order.code === openCode);
   const edited = orders.find((order) => order.code === editing);
@@ -35,6 +37,7 @@ export function OrdersView() {
           <OrderDetail
             key={`${open.code}-${open.status}`}
             order={open}
+            onReopen={() => setReopening(open.code)}
             onSave={(status) => {
               setStatus(open.code, status);
               show(`${open.code}: ${statuses[status].label}`);
@@ -52,6 +55,7 @@ export function OrdersView() {
           } : undefined}
         />
       </div>
+      <ReopenDialog code={reopening} onClose={() => setReopening("")} />
       {edited && <EditOrder order={edited} onClose={() => setEditing("")} />}
       <ConfirmDialog
         open={deleting !== ""}

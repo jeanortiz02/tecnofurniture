@@ -4,6 +4,8 @@ import { useState } from "react";
 import { PageHeader } from "@/shared/layout/page-header";
 import { EditFinished } from "@/features/finished/components/edit-finished";
 import { FinishedProduct } from "@/features/finished/components/finished-product";
+import { ReopenDialog } from "@/features/orders/components/reopen-dialog";
+import { Icon } from "@/shared/icons";
 import { useWorkshop } from "@/features/workshop/store";
 import { Card } from "@/shared/ui/card";
 import { ConfirmDialog } from "@/shared/ui/dialog";
@@ -14,6 +16,8 @@ export function FinishedView() {
   const manage = can("inventory.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
+  const [reopening, setReopening] = useState("");
+  const reopenable = (code: string) => can("orders.status") && orders.some((order) => order.code === code && order.status === "done");
 
   return (
     <>
@@ -30,6 +34,17 @@ export function FinishedView() {
                   <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
                 </span>
                 <span className="tabular-nums">{item.quantity} und</span>
+                {reopenable(item.code) && (
+                  <button
+                    type="button"
+                    aria-label={`Deshacer ${item.code} como terminada`}
+                    title="Deshacer terminada"
+                    onClick={() => setReopening(item.code)}
+                    className="grid size-10 shrink-0 place-items-center text-accent transition-colors duration-300 hover:bg-accent-soft"
+                  >
+                    <Icon name="undo" className="size-4" />
+                  </button>
+                )}
                 {manage && <RowActions name={item.code} onEdit={() => setEditing(item.code)} onDelete={() => setDeleting(item.code)} />}
               </li>
             ))}
@@ -42,6 +57,7 @@ export function FinishedView() {
         </section>
         )}
       </div>
+      <ReopenDialog code={reopening} onClose={() => setReopening("")} />
       {editing && <EditFinished code={editing} onClose={() => setEditing("")} />}
       <ConfirmDialog
         open={deleting !== ""}
