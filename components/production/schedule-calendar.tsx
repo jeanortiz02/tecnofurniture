@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SelectField } from "@/components/ui/field";
 import { formatDate, type Order } from "./data";
+import { useWorkshop } from "./store";
 
 const weekdays = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"];
 const monthName = new Intl.DateTimeFormat("es", { month: "long", year: "numeric" });
@@ -15,11 +16,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export function ScheduleCalendar({
   orders,
   initialMonth,
-  onSchedule,
+  onSaved,
 }: {
   orders: Order[];
   initialMonth: string; // aaaa-mm
-  onSchedule: (code: string, date: string) => void;
+  onSaved: (message: string) => void;
 }) {
   const [month, setMonth] = useState(() => {
     const [year, number] = initialMonth.split("-").map(Number);
@@ -27,7 +28,7 @@ export function ScheduleCalendar({
   });
   const [code, setCode] = useState("");
   const [date, setDate] = useState("");
-  const [planned, setPlanned] = useState<Record<string, string>>({});
+  const { planned, schedule } = useWorkshop();
 
   const year = month.getFullYear();
   const index = month.getMonth();
@@ -88,8 +89,8 @@ export function ScheduleCalendar({
       <Button
         disabled={!code || !date}
         onClick={() => {
-          setPlanned({ ...planned, [code]: date });
-          onSchedule(code, date);
+          schedule(code, date);
+          onSaved(`${code} programada el ${formatDate(date)}`);
           setCode("");
           setDate("");
         }}

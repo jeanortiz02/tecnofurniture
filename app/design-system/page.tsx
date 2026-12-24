@@ -5,7 +5,7 @@ import { Icon, iconNames } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { AppPreview } from "./app-preview";
-import { OrderWizard } from "./order-wizard";
+import { OrderWizard } from "@/components/production/order-wizard";
 import { WorkshopDemo } from "./workshop-demo";
 
 export const metadata: Metadata = { title: "Design system | TecnoFurniture" };

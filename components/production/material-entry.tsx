@@ -4,17 +4,11 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { NumberField, SelectField } from "@/components/ui/field";
-import { StockMeter } from "@/components/ui/stock-meter";
-
-const initialStock = [
-  { name: "Madera de pino", quantity: 120, minimum: 50, capacity: 200, unit: "tablas" },
-  { name: "Barniz", quantity: 8, minimum: 10, capacity: 60, unit: "L" },
-  { name: "Herrajes", quantity: 340, minimum: 100, capacity: 500, unit: "und" },
-];
+import { useWorkshop } from "./store";
 
 /** Historia 4: material → cantidad → guardar. */
 export function MaterialEntry({ onSaved }: { onSaved: (message: string) => void }) {
-  const [stock, setStock] = useState(initialStock);
+  const { stock, addStock } = useWorkshop();
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState("");
 
@@ -23,14 +17,14 @@ export function MaterialEntry({ onSaved }: { onSaved: (message: string) => void 
   const valid = Number.isInteger(amount) && amount > 0;
 
   return (
-    <Card className="space-y-5">
+    <Card>
       <form
         noValidate
         className="space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
           if (!material || !valid) return;
-          setStock(stock.map((item) => (item === material ? { ...item, quantity: item.quantity + amount } : item)));
+          addStock(material.name, amount);
           onSaved(`Entraron ${amount} ${material.unit} de ${material.name}`);
           setQuantity("");
         }}
@@ -54,11 +48,6 @@ export function MaterialEntry({ onSaved }: { onSaved: (message: string) => void 
           Guardar entrada
         </Button>
       </form>
-      <div className="space-y-4 border-t border-line pt-5">
-        {stock.map((item) => (
-          <StockMeter key={item.name} {...item} />
-        ))}
-      </div>
     </Card>
   );
 }

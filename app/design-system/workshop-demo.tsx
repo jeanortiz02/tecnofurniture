@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { formatDate, sampleOrders, statuses } from "@/components/production/data";
+import { statuses } from "@/components/production/data";
 import { FinishedProduct } from "@/components/production/finished-product";
 import { MaterialEntry } from "@/components/production/material-entry";
 import { OrderDetail } from "@/components/production/order-detail";
 import { OrderTable } from "@/components/production/order-table";
 import { ResourceAssign } from "@/components/production/resource-assign";
 import { ScheduleCalendar } from "@/components/production/schedule-calendar";
+import { useWorkshop, WorkshopProvider } from "@/components/production/store";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
-import { useToast } from "@/components/ui/toast";
 
 function Task({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -24,11 +24,20 @@ function Task({ title, children }: { title: string; children: React.ReactNode })
 
 /** Todas las tareas comparten las órdenes: terminar una la habilita para inventario. */
 export function WorkshopDemo() {
-  const [orders, setOrders] = useState(sampleOrders);
-  const [openCode, setOpenCode] = useState(sampleOrders[0].code);
+  return (
+    <WorkshopProvider>
+      <Tasks />
+    </WorkshopProvider>
+  );
+}
+
+function Tasks() {
+  const { orders, setStatus, show } = useWorkshop();
+  const [openCode, setOpenCode] = useState(orders[0].code);
+  const [cancelled, setCancelled] = useState<string[]>([]);
   const [confirming, setConfirming] = useState(false);
-  const { show, toast } = useToast();
-  const open = orders.find((order) => order.code === openCode);
+  const listed = orders.filter((order) => !cancelled.includes(order.code));
+  const open = listed.find((order) => order.code === openCode) ?? listed[0];
 
   return (
     <div className="space-y-10">
@@ -39,7 +48,7 @@ export function WorkshopDemo() {
       </div>
 
       <Task title="Órdenes">
-        <OrderTable orders={orders} onOpen={(order) => setOpenCode(order.code)} />
+        <OrderTable orders={listed} onOpen={(order) => setOpenCode(order.code)} />
       </Task>
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -49,7 +58,7 @@ export function WorkshopDemo() {
               key={`${open.code}-${open.status}`}
               order={open}
               onSave={(status) => {
-                setOrders(orders.map((order) => (order.code === open.code ? { ...order, status } : order)));
+                setStatus(open.code, status);
                 show(`${open.code}: ${statuses[status].label}`);
               }}
             />
@@ -60,9 +69,9 @@ export function WorkshopDemo() {
         </Task>
         <Task title="Programar">
           <ScheduleCalendar
-            orders={orders.filter((order) => order.status !== "done")}
+            orders={listed.filter((order) => order.status !== "done")}
             initialMonth="2027-01"
-            onSchedule={(code, date) => show(`${code} programada el ${formatDate(date)}`)}
+            onSaved={show}
           />
         </Task>
         <Task title="Entrada de material">
@@ -70,10 +79,10 @@ export function WorkshopDemo() {
         </Task>
         <div className="space-y-6">
           <Task title="Producto terminado">
-            <FinishedProduct orders={orders} onSaved={show} />
+            <FinishedProduct orders={listed} onSaved={show} />
           </Task>
           <Task title="Asignar recursos">
-            <ResourceAssign orders={orders} onSaved={show} />
+            <ResourceAssign orders={listed} onSaved={show} />
           </Task>
         </div>
       </div>
@@ -81,18 +90,16 @@ export function WorkshopDemo() {
       <ConfirmDialog
         open={confirming}
         danger
-        title={`¿Cancelar ${openCode}?`}
+        title={`¿Cancelar ${open?.code}?`}
         description="La orden saldrá de la lista. No se puede deshacer."
         confirmLabel="Sí, cancelar"
         onClose={() => setConfirming(false)}
         onConfirm={() => {
-          const rest = orders.filter((order) => order.code !== openCode);
-          setOrders(rest);
-          setOpenCode(rest[0]?.code ?? "");
-          show(`${openCode} cancelada`);
+          if (!open) return;
+          setCancelled([...cancelled, open.code]);
+          show(`${open.code} cancelada`);
         }}
       />
-      {toast}
     </div>
   );
 }

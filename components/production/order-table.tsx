@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { SelectField, TextField } from "@/components/ui/field";
+import { RowActions } from "@/components/ui/row-actions";
 import { EmptyState } from "@/components/ui/states";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatDate, statuses, type Order } from "./data";
@@ -13,7 +14,14 @@ const statusOptions = [
   ...Object.entries(statuses).map(([value, { label }]) => ({ value, label })),
 ];
 
-export function OrderTable({ orders, onOpen }: { orders: Order[]; onOpen?: (order: Order) => void }) {
+type OrderTableProps = {
+  orders: Order[];
+  onOpen?: (order: Order) => void;
+  onEdit?: (order: Order) => void;
+  onDelete?: (order: Order) => void;
+};
+
+export function OrderTable({ orders, onOpen, onEdit, onDelete }: OrderTableProps) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
 
@@ -53,10 +61,15 @@ export function OrderTable({ orders, onOpen }: { orders: Order[]; onOpen?: (orde
             <thead className="bg-surface-muted text-xs text-fg-muted">
               <tr>
                 {["Orden", "Cantidad", "Entrega", "Estado"].map((heading) => (
-                  <th key={heading} scope="col" className={`px-3 py-3 font-semibold sm:px-4 ${heading === "Cantidad" ? "max-sm:hidden" : ""}`}>
+                  <th key={heading} scope="col" className={`px-3 py-3 font-semibold sm:px-4 ${heading === "Cantidad" || heading === "Entrega" ? "max-sm:hidden" : ""}`}>
                     {heading}
                   </th>
                 ))}
+                {onEdit && onDelete && (
+                  <th scope="col">
+                    <span className="sr-only">Acciones</span>
+                  </th>
+                )}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -68,7 +81,7 @@ export function OrderTable({ orders, onOpen }: { orders: Order[]; onOpen?: (orde
                         <span>
                           <span className="block font-semibold underline-offset-4 group-hover:underline">{order.product}</span>
                           <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
-                          <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und</span>
+                          <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
                         </span>
                         <Icon name="arrow" className="size-4 text-accent" />
                       </button>
@@ -76,15 +89,20 @@ export function OrderTable({ orders, onOpen }: { orders: Order[]; onOpen?: (orde
                       <>
                         <span className="block font-semibold">{order.product}</span>
                         <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
-                        <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und</span>
+                        <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
                       </>
                     )}
                   </th>
                   <td className="whitespace-nowrap px-4 py-3 tabular-nums max-sm:hidden">{order.quantity} und</td>
-                  <td className="px-3 py-3 tabular-nums sm:px-4">{formatDate(order.due)}</td>
+                  <td className="px-3 py-3 tabular-nums sm:px-4 max-sm:hidden">{formatDate(order.due)}</td>
                   <td className="px-3 py-3 sm:px-4">
                     <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>
                   </td>
+                  {onEdit && onDelete && (
+                    <td className="pr-2">
+                      <RowActions stacked name={order.code} onEdit={() => onEdit(order)} onDelete={() => onDelete(order)} />
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

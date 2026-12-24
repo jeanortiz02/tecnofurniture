@@ -1,0 +1,123 @@
+"use client";
+
+import { useState } from "react";
+import { Icon } from "@/components/icons";
+import { PageHeader } from "@/components/page-header";
+import { machines, people } from "@/components/production/data";
+import { AssignmentDialog } from "@/components/production/edit-dialogs";
+import { useWorkshop } from "@/components/production/store";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ConfirmDialog } from "@/components/ui/dialog";
+import { RowActions } from "@/components/ui/row-actions";
+import { EmptyState } from "@/components/ui/states";
+import { StatusBadge } from "@/components/ui/status-badge";
+
+const initials = (name: string) =>
+  name
+    .split(" ")
+    .map((word) => word[0])
+    .join("");
+
+export function ResourcesView() {
+  const { orders, assignments, removeAssignment, show } = useWorkshop();
+  // null: cerrado; "": asignación nueva; un nombre: editar la de esa persona.
+  const [form, setForm] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState("");
+
+  const groups = [
+    { title: "Personal", names: people, key: "person" },
+    { title: "Máquinas", names: machines, key: "machine" },
+  ] as const;
+
+  const newButton = (
+    <Button icon="plus" onClick={() => setForm("")}>
+      Asignar a orden
+    </Button>
+  );
+
+  return (
+    <>
+      <PageHeader title="Recursos">{newButton}</PageHeader>
+      <div className="space-y-10">
+        <section className="space-y-3">
+          <h2 className="font-display text-xl">En el taller ahora</h2>
+          {assignments.length === 0 ? (
+            <EmptyState title="Nadie asignado" description="Asigna una persona y una máquina a una orden." />
+          ) : (
+            <ul className="grid gap-3 lg:grid-cols-2">
+              {assignments.map((item) => (
+                <li key={item.person} className="border border-line bg-surface shadow-soft">
+                  <div className="flex items-center justify-between gap-3 bg-linen py-2 pl-5 pr-2">
+                    <p className="min-w-0">
+                      <span className="block font-display text-lg leading-6">{orders.find((order) => order.code === item.code)?.product}</span>
+                      <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
+                    </p>
+                    <RowActions name={`la asignación de ${item.person}`} onEdit={() => setForm(item.person)} onDelete={() => setDeleting(item.person)} />
+                  </div>
+                  <dl className="grid grid-cols-2 divide-x divide-line border-t border-line text-sm">
+                    {[
+                      ["Persona", item.person],
+                      ["Máquina", item.machine],
+                    ].map(([term, value]) => (
+                      <div key={term} className="px-5 py-3">
+                        <dt className="text-xs text-fg-muted">{term}</dt>
+                        <dd className="font-semibold">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          {groups.map((group) => {
+            const rows = group.names
+              .map((name) => ({ name, busy: assignments.find((item) => item[group.key] === name) }))
+              // Primero lo libre: es lo que se busca al asignar.
+              .sort((a, b) => Number(Boolean(a.busy)) - Number(Boolean(b.busy)));
+            const free = rows.filter((row) => !row.busy).length;
+            return (
+              <section key={group.key} className="space-y-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  <h2 className="font-display text-xl">{group.title}</h2>
+                  <p className="text-xs text-fg-muted">
+                    {free} de {rows.length} libres
+                  </p>
+                </div>
+                <Card className="py-1!">
+                  <ul className="divide-y divide-line">
+                    {rows.map(({ name, busy }) => (
+                      <li key={name} className="flex items-center gap-3 py-3 text-sm">
+                        <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-accent-soft text-xs font-semibold text-accent">
+                          {group.key === "person" ? initials(name) : <Icon name="machine" />}
+                        </span>
+                        <span className="min-w-0 flex-1 font-semibold">{name}</span>
+                        <StatusBadge tone={busy ? "info" : "success"}>{busy ? busy.code : "Libre"}</StatusBadge>
+                      </li>
+                    ))}
+                  </ul>
+                </Card>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+      {form !== null && <AssignmentDialog person={form} onClose={() => setForm(null)} />}
+      <ConfirmDialog
+        open={deleting !== ""}
+        danger
+        title={`¿Eliminar la asignación de ${deleting}?`}
+        description="La persona y su máquina quedarán libres."
+        confirmLabel="Sí, eliminar"
+        onClose={() => setDeleting("")}
+        onConfirm={() => {
+          removeAssignment(deleting);
+          show("Asignación eliminada");
+        }}
+      />
+    </>
+  );
+}

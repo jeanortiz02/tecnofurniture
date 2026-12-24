@@ -19,13 +19,16 @@ App de gestión y control de producción para **Carpintería Los Pinos**.
 
 | Carpeta | Contenido |
 |---|---|
-| `app/` | Rutas. El muestrario está en `app/design-system/` |
+| `app/(app)/` | Pantallas: Panel, Planificación, Órdenes, Inventario, Terminados y Recursos |
+| `app/design-system/` | Muestrario |
+| `app/not-found.tsx`, `app/**/error.tsx`, `app/global-error.tsx` | 404 y errores |
 | `components/ui/` | Piezas base, sin lógica del negocio |
 | `components/production/` | Tareas del taller (órdenes, material, recursos) |
 | `components/brand/` | Logo y texturas |
 
 ## Reglas
 
+- Todo lo que se puede crear se puede editar y eliminar; eliminar pide confirmación.
 - Cada componente hace una sola cosa; las variantes se añaden sin cambiar a quien lo usa.
 - Usa tokens de color, no hexadecimales.
 - Esquinas rectas en todo y un solo tema claro.
@@ -33,7 +36,8 @@ App de gestión y control de producción para **Carpintería Los Pinos**.
 - Accesibilidad WCAG 2.1 AA: teclado y ningún estado solo por color.
 - Máximo 3 pasos por tarea y una acción principal por pantalla.
 - Interfaz en español, de *tú*. Fechas `dd/mm/aaaa`; cantidades con unidad.
-- Los datos de `components/production/data.ts` son de ejemplo.
+- Los datos de `components/production/data.ts` son de ejemplo. El estado compartido vive en `components/production/store.tsx`; las pantallas no guardan datos por su cuenta.
+- `cacheComponents` conserva las pantallas al navegar: un formulario de un solo uso se reinicia con `useRouter().bfcacheId`.
 
 ## Diseño
 

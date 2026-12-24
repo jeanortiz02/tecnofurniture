@@ -12,7 +12,7 @@ export function Toast({ message, onDone }: { message: string; onDone: () => void
   }, [message, onDone]);
 
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex justify-center">
+    <div role="status" className="pointer-events-none fixed inset-x-4 bottom-20 md:bottom-4 z-50 flex justify-center">
       {message && (
         <p className="flex animate-rise items-center gap-3 bg-ink px-5 py-3 text-sm font-semibold text-on-ink shadow-lift">
           <Icon name="check" className="size-4 text-caramel" />

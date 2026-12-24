@@ -9,6 +9,11 @@ const variants = {
   danger: "border border-danger text-danger hover:bg-danger-soft",
 };
 
+/** Las mismas clases para un botón o un enlace que se ve como botón. */
+export function buttonClass(variant: keyof typeof variants = "primary", className = "") {
+  return `group inline-flex h-11 items-center justify-center gap-2 px-6 text-sm font-semibold transition-all duration-300 ease-calm active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 ${variants[variant]} ${className}`;
+}
+
 type ButtonProps = ComponentProps<"button"> & {
   variant?: keyof typeof variants;
   icon?: IconName;
@@ -25,7 +30,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`group inline-flex h-11 items-center justify-center gap-2 px-6 text-sm font-semibold transition-all duration-300 ease-calm active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40 ${variants[variant]} ${className}`}
+      className={buttonClass(variant, className)}
       {...props}
     >
       {children}

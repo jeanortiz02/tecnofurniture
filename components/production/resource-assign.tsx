@@ -4,17 +4,21 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SelectField } from "@/components/ui/field";
-import type { Order } from "./data";
-
-const people = ["Ana Peralta", "Luis Gómez", "María Santos"];
-const machines = ["Sierra de mesa", "Cepilladora", "Lijadora"];
+import { machines, people, type Order } from "./data";
+import { useWorkshop } from "./store";
 
 /** Historia 6: orden → recurso → confirmar. Lo ocupado no se puede elegir. */
 export function ResourceAssign({ orders, onSaved }: { orders: Order[]; onSaved: (message: string) => void }) {
   const [code, setCode] = useState("");
   const [person, setPerson] = useState("");
   const [machine, setMachine] = useState("");
-  const [busy, setBusy] = useState<Record<string, string>>({ "Luis Gómez": "OP-0142", "Sierra de mesa": "OP-0142" });
+  const { assignments, assign } = useWorkshop();
+  const busy: Record<string, string> = Object.fromEntries(
+    assignments.flatMap((item) => [
+      [item.person, item.code],
+      [item.machine, item.code],
+    ]),
+  );
 
   const options = (names: string[]) =>
     names.map((name) => ({
@@ -30,7 +34,7 @@ export function ResourceAssign({ orders, onSaved }: { orders: Order[]; onSaved: 
         onSubmit={(event) => {
           event.preventDefault();
           if (!code || !person || !machine) return;
-          setBusy({ ...busy, [person]: code, [machine]: code });
+          assign({ code, person, machine });
           onSaved(`${person} y ${machine.toLowerCase()} asignados a ${code}`);
           setCode("");
           setPerson("");

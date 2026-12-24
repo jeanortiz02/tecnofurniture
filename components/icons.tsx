@@ -15,6 +15,13 @@ const paths = {
   close: "M6 6l12 12M18 6L6 18",
   retry: "M19 12a7 7 0 1 1-2.1-5M17 3v4h-4",
   back: "M19 12H5M11 6l-6 6 6 6",
+  minus: "M5 12h14",
+  table: "M3 8h18M5 8v11M19 8v11M5 12h14",
+  wardrobe: "M5 3h14v16H5zM12 3v16M9.5 10v2M14.5 10v2M7 19v2M17 19v2",
+  bed: "M3 6v13M3 16h18M21 19v-7H3M7 12V9h5v3",
+  edit: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
+  trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5",
+  machine: "M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4 4",
 };
 
