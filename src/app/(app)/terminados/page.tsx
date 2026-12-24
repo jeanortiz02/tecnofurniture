@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FinishedView } from "./view";
+import { FinishedView } from "@/features/finished/components/finished-view";
 
 export const metadata: Metadata = { title: "Terminados | TecnoFurniture" };
 

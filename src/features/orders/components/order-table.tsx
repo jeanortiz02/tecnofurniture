@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { SelectField, TextField } from "@/components/ui/field";
-import { RowActions } from "@/components/ui/row-actions";
-import { EmptyState } from "@/components/ui/states";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { formatDate, statuses, type Order } from "./data";
+import { Icon } from "@/shared/icons";
+import { Button } from "@/shared/ui/button";
+import { SelectField, TextField } from "@/shared/ui/field";
+import { RowActions } from "@/shared/ui/row-actions";
+import { EmptyState } from "@/shared/ui/states";
+import { StatusBadge } from "@/shared/ui/status-badge";
+import { formatDate, statuses, type Order } from "@/features/workshop/data";
 
 const statusOptions = [
   { value: "all", label: "Todos" },

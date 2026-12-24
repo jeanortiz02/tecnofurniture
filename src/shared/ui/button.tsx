@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { Icon, type IconName } from "@/components/icons";
+import { Icon, type IconName } from "@/shared/icons";
 
 const variants = {
   primary: "bg-primary text-on-primary shadow-soft hover:bg-primary-hover hover:shadow-lift",

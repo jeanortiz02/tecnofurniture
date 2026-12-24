@@ -1,5 +1,5 @@
-import { Icon, type IconName } from "@/components/icons";
-import { Button } from "@/components/ui/button";
+import { Icon, type IconName } from "@/shared/icons";
+import { Button } from "@/shared/ui/button";
 
 /* Las tres vistas sin datos que toda pantalla debe definir. */
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { NumberField, SelectField } from "@/components/ui/field";
-import { useWorkshop } from "./store";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { NumberField, SelectField } from "@/shared/ui/field";
+import { useWorkshop } from "@/features/workshop/store";
 
 /** Historia 4: material → cantidad → guardar. */
 export function MaterialEntry({ onSaved }: { onSaved: (message: string) => void }) {

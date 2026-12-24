@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NewOrderView } from "./view";
+import { NewOrderView } from "@/features/orders/components/new-order-view";
 
 export const metadata: Metadata = { title: "Nueva orden | TecnoFurniture" };
 

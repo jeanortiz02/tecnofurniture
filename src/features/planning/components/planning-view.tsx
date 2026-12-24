@@ -1,18 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { PageHeader } from "@/components/page-header";
-import { formatDate } from "@/components/production/data";
-import { EditSchedule } from "@/components/production/edit-dialogs";
-import { ScheduleCalendar } from "@/components/production/schedule-calendar";
-import { useWorkshop } from "@/components/production/store";
-import { Card } from "@/components/ui/card";
-import { ConfirmDialog } from "@/components/ui/dialog";
-import { RowActions } from "@/components/ui/row-actions";
-import { EmptyState } from "@/components/ui/states";
+import { PageHeader } from "@/shared/layout/page-header";
+import { formatDate } from "@/features/workshop/data";
+import { EditSchedule } from "@/features/planning/components/edit-schedule";
+import { ScheduleCalendar } from "@/features/planning/components/schedule-calendar";
+import { useWorkshop } from "@/features/workshop/store";
+import { Card } from "@/shared/ui/card";
+import { ConfirmDialog } from "@/shared/ui/dialog";
+import { RowActions } from "@/shared/ui/row-actions";
+import { EmptyState } from "@/shared/ui/states";
 
 export function PlanningView() {
-  const { orders, planned, unschedule, show } = useWorkshop();
+  const { orders, planned, unschedule, show, can } = useWorkshop();
+  const manage = can("planning.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
   const agenda = Object.entries(planned).sort(([, a], [, b]) => a.localeCompare(b));
@@ -21,7 +22,7 @@ export function PlanningView() {
     <>
       <PageHeader title="Planificación" />
       <div className="grid items-start gap-6 lg:grid-cols-[3fr_2fr]">
-        <ScheduleCalendar orders={orders.filter((order) => order.status !== "done")} initialMonth="2027-01" onSaved={show} />
+        {manage && <ScheduleCalendar orders={orders.filter((order) => order.status !== "done")} initialMonth="2027-01" onSaved={show} />}
         {agenda.length === 0 ? (
           <EmptyState title="Nada programado" description="Elige una orden y una fecha en el calendario." />
         ) : (
@@ -35,7 +36,7 @@ export function PlanningView() {
                     <span className="block font-mono text-xs text-fg-muted">{code}</span>
                   </span>
                   <span className="tabular-nums">{formatDate(date)}</span>
-                  <RowActions name={`la fecha de ${code}`} onEdit={() => setEditing(code)} onDelete={() => setDeleting(code)} />
+                  {manage && <RowActions name={`la fecha de ${code}`} onEdit={() => setEditing(code)} onDelete={() => setDeleting(code)} />}
                 </li>
               ))}
             </ul>

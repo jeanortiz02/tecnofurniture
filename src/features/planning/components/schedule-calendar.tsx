@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { SelectField } from "@/components/ui/field";
-import { formatDate, type Order } from "./data";
-import { useWorkshop } from "./store";
+import { Icon } from "@/shared/icons";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { SelectField } from "@/shared/ui/field";
+import { formatDate, type Order } from "@/features/workshop/data";
+import { useWorkshop } from "@/features/workshop/store";
 
 const weekdays = ["Lu", "Ma", "Mi", "Ju", "Vi", "Sá", "Do"];
 const monthName = new Intl.DateTimeFormat("es", { month: "long", year: "numeric" });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { Icon } from "@/components/icons";
+import { Icon } from "@/shared/icons";
 
 /** Aviso breve tras guardar. La región queda montada para que el lector lo anuncie. */
 export function Toast({ message, onDone }: { message: string; onDone: () => void }) {

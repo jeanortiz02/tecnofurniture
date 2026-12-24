@@ -1,11 +1,11 @@
-import { Logo } from "@/components/brand/logo";
-import { WoodRings } from "@/components/brand/wood-rings";
-import { Icon, type IconName } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { StatCard } from "@/components/ui/stat-card";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { StockMeter } from "@/components/ui/stock-meter";
+import { Logo } from "@/shared/brand/logo";
+import { WoodRings } from "@/shared/brand/wood-rings";
+import { Icon, type IconName } from "@/shared/icons";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { StatCard } from "@/shared/ui/stat-card";
+import { StatusBadge } from "@/shared/ui/status-badge";
+import { StockMeter } from "@/shared/ui/stock-meter";
 
 const nav: [IconName, string][] = [
   ["panel", "Panel"],

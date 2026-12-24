@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Logo } from "@/components/brand/logo";
-import { WoodRings } from "@/components/brand/wood-rings";
-import { Icon, iconNames } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { AppPreview } from "./app-preview";
-import { OrderWizard } from "@/components/production/order-wizard";
-import { WorkshopDemo } from "./workshop-demo";
+import { Logo } from "@/shared/brand/logo";
+import { WoodRings } from "@/shared/brand/wood-rings";
+import { Icon, iconNames } from "@/shared/icons";
+import { Button } from "@/shared/ui/button";
+import { StatusBadge } from "@/shared/ui/status-badge";
+import { AppPreview } from "@/features/design-system/components/app-preview";
+import { OrderWizard } from "@/features/orders/components/order-wizard";
+import { WorkshopDemo } from "@/features/design-system/components/workshop-demo";
 
 export const metadata: Metadata = { title: "Design system | TecnoFurniture" };
 

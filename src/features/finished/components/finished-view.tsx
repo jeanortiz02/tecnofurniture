@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { PageHeader } from "@/components/page-header";
-import { EditFinished } from "@/components/production/edit-dialogs";
-import { FinishedProduct } from "@/components/production/finished-product";
-import { useWorkshop } from "@/components/production/store";
-import { Card } from "@/components/ui/card";
-import { ConfirmDialog } from "@/components/ui/dialog";
-import { RowActions } from "@/components/ui/row-actions";
+import { PageHeader } from "@/shared/layout/page-header";
+import { EditFinished } from "@/features/finished/components/edit-finished";
+import { FinishedProduct } from "@/features/finished/components/finished-product";
+import { useWorkshop } from "@/features/workshop/store";
+import { Card } from "@/shared/ui/card";
+import { ConfirmDialog } from "@/shared/ui/dialog";
+import { RowActions } from "@/shared/ui/row-actions";
 
 export function FinishedView() {
-  const { orders, finished, removeFinished, show } = useWorkshop();
+  const { orders, finished, removeFinished, show, can } = useWorkshop();
+  const manage = can("inventory.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
 
@@ -29,15 +30,17 @@ export function FinishedView() {
                   <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
                 </span>
                 <span className="tabular-nums">{item.quantity} und</span>
-                <RowActions name={item.code} onEdit={() => setEditing(item.code)} onDelete={() => setDeleting(item.code)} />
+                {manage && <RowActions name={item.code} onEdit={() => setEditing(item.code)} onDelete={() => setDeleting(item.code)} />}
               </li>
             ))}
           </ul>
         </Card>
+        {manage && (
         <section className="space-y-3">
           <h2 className="font-display text-xl">Ingresar producto</h2>
           <FinishedProduct orders={orders} onSaved={show} />
         </section>
+        )}
       </div>
       {editing && <EditFinished code={editing} onClose={() => setEditing("")} />}
       <ConfirmDialog

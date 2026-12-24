@@ -1,4 +1,4 @@
-import { Icon, type IconName } from "@/components/icons";
+import { Icon, type IconName } from "@/shared/icons";
 
 type StatCardProps = {
   label: string;

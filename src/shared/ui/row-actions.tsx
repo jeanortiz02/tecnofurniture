@@ -1,4 +1,4 @@
-import { Icon } from "@/components/icons";
+import { Icon } from "@/shared/icons";
 
 const button = "grid size-10 place-items-center transition-colors duration-300";
 

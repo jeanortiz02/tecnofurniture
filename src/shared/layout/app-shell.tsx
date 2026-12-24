@@ -2,36 +2,60 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Logo } from "@/components/brand/logo";
-import { Icon, type IconName } from "@/components/icons";
+import { useState } from "react";
+import { PasswordDialog } from "@/features/auth/components/password-dialog";
+import { authClient } from "@/features/auth/client";
+import { roles, type Permission } from "@/features/auth/permissions";
+import { useWorkshop } from "@/features/workshop/store";
+import { Logo } from "@/shared/brand/logo";
+import { Icon, type IconName } from "@/shared/icons";
 
-const sections: { href: string; icon: IconName; label: string; short?: string }[] = [
+const sections: { href: string; icon: IconName; label: string; short?: string; needs?: Permission }[] = [
   { href: "/", icon: "panel", label: "Panel" },
   { href: "/planificacion", icon: "plan", label: "Planificación", short: "Plan" },
   { href: "/ordenes", icon: "orders", label: "Órdenes" },
   { href: "/inventario", icon: "inventory", label: "Inventario" },
   { href: "/terminados", icon: "products", label: "Terminados" },
   { href: "/recursos", icon: "resources", label: "Recursos" },
+  { href: "/proveedores", icon: "truck", label: "Proveedores", needs: "suppliers.manage" },
+  { href: "/reportes", icon: "report", label: "Reportes", needs: "reports.manage" },
+  { href: "/usuarios", icon: "users", label: "Usuarios", needs: "users.manage" },
+  { href: "/bitacora", icon: "history", label: "Bitácora", needs: "audit.view" },
 ];
 
 /** Barra lateral en escritorio y barra inferior en el teléfono. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { can, user, show } = useWorkshop();
+  const [changing, setChanging] = useState(false);
+
+  async function signOut() {
+    await authClient.signOut();
+    window.location.replace("/acceso");
+  }
 
   return (
     <div className="flex-1 md:grid md:grid-cols-[14rem_1fr]">
       <a href="#contenido" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-3">
         Saltar al contenido
       </a>
-      <div className="bg-espresso text-on-ink">
+      <div className="bg-espresso text-on-ink print:hidden">
         <div className="p-4 md:sticky md:top-0">
-          <Logo className="mx-2 h-5" accent="text-caramel" />
+          <div className="flex items-center justify-between gap-3">
+            <Logo className="mx-2 h-5" accent="text-caramel" />
+            <button type="button" onClick={() => setChanging(true)} className="ml-auto p-2 text-xs text-on-ink-muted hover:text-on-ink md:hidden">
+              Contraseña
+            </button>
+            <button type="button" onClick={signOut} className="flex items-center gap-2 p-2 text-xs text-on-ink-muted hover:text-on-ink md:hidden">
+              <Icon name="logout" className="size-4" /> Salir
+            </button>
+          </div>
           <nav aria-label="Secciones" className="fixed inset-x-0 bottom-0 z-40 bg-ink md:static md:mt-8 md:bg-transparent">
-            <ul className="grid grid-cols-6 md:flex md:flex-col md:gap-1">
-              {sections.map(({ href, icon, label, short }) => {
+            <ul className="flex overflow-x-auto md:flex-col md:gap-1">
+              {sections.filter((section) => !section.needs || can(section.needs)).map(({ href, icon, label, short }) => {
                 const current = href === "/" ? pathname === "/" : pathname.startsWith(href);
                 return (
-                  <li key={href}>
+                  <li key={href} className="min-w-16 flex-1 md:flex-none">
                     <Link
                       href={href}
                       aria-current={current ? "page" : undefined}
@@ -52,8 +76,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })}
             </ul>
           </nav>
+          <div className="mt-8 space-y-2 border-t border-on-ink/15 pt-4 max-md:hidden">
+            <p className="px-3 text-sm">
+              <span className="block font-semibold">{user.name}</span>
+              <span className="block text-xs text-on-ink-muted">{roles[user.role]}</span>
+            </p>
+            <button type="button" onClick={() => setChanging(true)} className="w-full px-3 py-2 text-left text-sm text-on-ink-muted hover:text-on-ink">
+              Cambiar contraseña
+            </button>
+            <button type="button" onClick={signOut} className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-on-ink-muted hover:text-on-ink">
+              <Icon name="logout" /> Cerrar sesión
+            </button>
+          </div>
         </div>
       </div>
+      {changing && (
+        <PasswordDialog
+          onClose={() => setChanging(false)}
+          onDone={() => {
+            setChanging(false);
+            show("Contraseña cambiada");
+          }}
+        />
+      )}
       <main id="contenido" className="mx-auto w-full min-w-0 max-w-5xl px-4 pb-24 pt-6 sm:px-8 md:pb-10">
         {children}
       </main>

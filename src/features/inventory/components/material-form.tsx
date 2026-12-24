@@ -1,16 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { NumberField, SelectField, TextField } from "@/components/ui/field";
-import { useWorkshop } from "./store";
-
-const units = [
-  { value: "und", label: "Unidades (und)" },
-  { value: "tablas", label: "Tablas" },
-  { value: "L", label: "Litros (L)" },
-  { value: "kg", label: "Kilos (kg)" },
-  { value: "m", label: "Metros (m)" },
-];
+import { NumberField, SelectField, TextField } from "@/shared/ui/field";
+import { units } from "@/features/workshop/data";
+import { useWorkshop } from "@/features/workshop/store";
 
 const whole = (value: string) => value !== "" && Number.isInteger(Number(value)) && Number(value) >= 0;
 

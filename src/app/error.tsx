@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ErrorScreen } from "@/components/error-screen";
-import { Button, buttonClass } from "@/components/ui/button";
+import { ErrorScreen } from "@/shared/layout/error-screen";
+import { Button, buttonClass } from "@/shared/ui/button";
 
 /* Fallos fuera de las pantallas de la app; esos los atiende app/(app)/error.tsx. */
 export default function Error({ retry }: { error: unknown; retry: () => void }) {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ErrorScreen } from "@/components/error-screen";
-import { buttonClass } from "@/components/ui/button";
+import { ErrorScreen } from "@/shared/layout/error-screen";
+import { buttonClass } from "@/shared/ui/button";
 
 export const metadata: Metadata = { title: "Página no encontrada | TecnoFurniture" };
 

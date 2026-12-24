@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { Icon } from "@/components/icons";
-import { PageHeader } from "@/components/page-header";
-import { OrderTable } from "@/components/production/order-table";
-import { useWorkshop } from "@/components/production/store";
-import { buttonClass } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { StatCard } from "@/components/ui/stat-card";
-import { StockMeter } from "@/components/ui/stock-meter";
+import { Icon } from "@/shared/icons";
+import { PageHeader } from "@/shared/layout/page-header";
+import { OrderTable } from "@/features/orders/components/order-table";
+import { useWorkshop } from "@/features/workshop/store";
+import { buttonClass } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { StatCard } from "@/shared/ui/stat-card";
+import { StockMeter } from "@/shared/ui/stock-meter";
 
 export function Dashboard() {
-  const { orders, stock, finished } = useWorkshop();
+  const { orders, stock, finished, can } = useWorkshop();
   const count = (status: string) => String(orders.filter((order) => order.status === status).length);
   const units = finished.reduce((total, item) => total + item.quantity, 0);
   const low = stock.filter((item) => item.quantity <= item.minimum);
@@ -19,9 +19,11 @@ export function Dashboard() {
   return (
     <div className="space-y-6">
       <PageHeader title="Hoy en el taller">
-        <Link href="/ordenes/nueva" className={buttonClass()}>
-          Nueva orden <Icon name="plus" className="size-4" />
-        </Link>
+        {can("orders.manage") && (
+          <Link href="/ordenes/nueva" className={buttonClass()}>
+            Nueva orden <Icon name="plus" className="size-4" />
+          </Link>
+        )}
       </PageHeader>
       <div className="grid gap-3 sm:grid-cols-3">
         <StatCard featured icon="orders" label="En proceso" value={count("active")} />

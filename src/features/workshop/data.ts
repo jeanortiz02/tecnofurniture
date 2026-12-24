@@ -35,3 +35,11 @@ export const people = ["Ana Peralta", "Luis Gómez", "María Santos"];
 export const machines = ["Sierra de mesa", "Cepilladora", "Lijadora"];
 
 export const formatDate = (iso: string) => iso.split("-").reverse().join("/");
+
+export const units = [
+  { value: "und", label: "Unidades (und)" },
+  { value: "tablas", label: "Tablas" },
+  { value: "L", label: "Litros (L)" },
+  { value: "kg", label: "Kilos (kg)" },
+  { value: "m", label: "Metros (m)" },
+];

@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { NumberField, SelectField } from "@/components/ui/field";
-import { EmptyState } from "@/components/ui/states";
-import type { Order } from "./data";
-import { useWorkshop } from "./store";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { NumberField, SelectField } from "@/shared/ui/field";
+import { EmptyState } from "@/shared/ui/states";
+import type { Order } from "@/features/workshop/data";
+import { useWorkshop } from "@/features/workshop/store";
 
 /** Historia 5: orden terminada → confirmar cantidad. Cada orden entra una sola vez. */
 export function FinishedProduct({ orders, onSaved }: { orders: Order[]; onSaved: (message: string) => void }) {
@@ -31,7 +31,7 @@ export function FinishedProduct({ orders, onSaved }: { orders: Order[]; onSaved:
         onSubmit={(event) => {
           event.preventDefault();
           if (!order || !valid) return;
-          receive({ code: order.code, product: order.product, quantity: amount });
+          receive({ code: order.code, quantity: amount });
           onSaved(`${amount} × ${order.product} en inventario`);
           setCode("");
           setQuantity("");

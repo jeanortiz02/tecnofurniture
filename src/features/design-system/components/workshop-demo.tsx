@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { statuses } from "@/components/production/data";
-import { FinishedProduct } from "@/components/production/finished-product";
-import { MaterialEntry } from "@/components/production/material-entry";
-import { OrderDetail } from "@/components/production/order-detail";
-import { OrderTable } from "@/components/production/order-table";
-import { ResourceAssign } from "@/components/production/resource-assign";
-import { ScheduleCalendar } from "@/components/production/schedule-calendar";
-import { useWorkshop, WorkshopProvider } from "@/components/production/store";
-import { Button } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/dialog";
-import { EmptyState, ErrorState, LoadingState } from "@/components/ui/states";
+import { statuses } from "@/features/workshop/data";
+import { FinishedProduct } from "@/features/finished/components/finished-product";
+import { MaterialEntry } from "@/features/inventory/components/material-entry";
+import { OrderDetail } from "@/features/orders/components/order-detail";
+import { OrderTable } from "@/features/orders/components/order-table";
+import { ResourceAssign } from "@/features/resources/components/resource-assign";
+import { ScheduleCalendar } from "@/features/planning/components/schedule-calendar";
+import { useWorkshop, WorkshopProvider } from "@/features/workshop/store";
+import { Button } from "@/shared/ui/button";
+import { ConfirmDialog } from "@/shared/ui/dialog";
+import { EmptyState, ErrorState, LoadingState } from "@/shared/ui/states";
 
 function Task({ title, children }: { title: string; children: React.ReactNode }) {
   return (

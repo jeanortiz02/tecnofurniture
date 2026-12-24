@@ -18,7 +18,7 @@ Isotipo «ensamble» (dos piezas rectas que encajan, como una unión de carpinte
 
 ## Color
 
-Los valores están en `app/globals.css`. Los componentes usan tokens, no hexadecimales.
+Los valores están en `src/app/globals.css`. Los componentes usan tokens, no hexadecimales.
 
 | Nombre | Token | Valor | Uso |
 |---|---|---|---|
@@ -69,24 +69,24 @@ Escala: 48 portada · 30 sección · 24 pantalla · 14 interfaz · 12 ayuda.
 
 ## Iconografía
 
-Juego propio en `components/icons.tsx`: retícula 24, trazo 1.5, extremos redondeados, sin relleno. Un icono nuevo sigue las mismas reglas. Sin texto visible, el botón lleva `aria-label`.
+Juego propio en `src/shared/icons.tsx`: retícula 24, trazo 1.5, extremos redondeados, sin relleno. Un icono nuevo sigue las mismas reglas. Sin texto visible, el botón lleva `aria-label`.
 
 ## Componentes
 
 | Archivo | Para qué |
 |---|---|
-| `ui/button.tsx` | Acciones: `primary`, `secondary`, `ghost`, `light`, `danger` |
-| `ui/card.tsx` | Agrupar contenido |
-| `ui/stat-card.tsx` | Indicadores; máximo uno destacado |
-| `ui/status-badge.tsx` | Estados con texto |
-| `ui/stock-meter.tsx` | Nivel de materiales |
-| `ui/field.tsx` | Texto, fecha, cantidad con unidad y selector, con etiqueta y error |
-| `ui/stepper.tsx` | Progreso de un flujo |
-| `ui/states.tsx` | Cargando, vacío y error |
-| `ui/dialog.tsx` | Confirmar acciones delicadas |
-| `ui/toast.tsx` | Aviso breve tras guardar |
+| `shared/ui/button.tsx` | Acciones: `primary`, `secondary`, `ghost`, `light`, `danger` |
+| `shared/ui/card.tsx` | Agrupar contenido |
+| `shared/ui/stat-card.tsx` | Indicadores; máximo uno destacado |
+| `shared/ui/status-badge.tsx` | Estados con texto |
+| `shared/ui/stock-meter.tsx` | Nivel de materiales |
+| `shared/ui/field.tsx` | Texto, fecha, cantidad con unidad y selector, con etiqueta y error |
+| `shared/ui/stepper.tsx` | Progreso de un flujo |
+| `shared/ui/states.tsx` | Cargando, vacío y error |
+| `shared/ui/dialog.tsx` | Confirmar acciones delicadas |
+| `shared/ui/toast.tsx` | Aviso breve tras guardar |
 
-### Tareas del taller (`components/production/`)
+### Tareas del taller (`src/features/*/components/`)
 
 | Archivo | Historia |
 |---|---|

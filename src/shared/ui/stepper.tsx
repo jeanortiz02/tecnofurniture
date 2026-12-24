@@ -1,4 +1,4 @@
-import { Icon } from "@/components/icons";
+import { Icon } from "@/shared/icons";
 
 type StepperProps = {
   steps: string[];

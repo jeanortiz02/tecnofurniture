@@ -1,5 +1,5 @@
-import { Logo } from "@/components/brand/logo";
-import { WoodRings } from "@/components/brand/wood-rings";
+import { Logo } from "@/shared/brand/logo";
+import { WoodRings } from "@/shared/brand/wood-rings";
 
 type ErrorScreenProps = {
   code: string;

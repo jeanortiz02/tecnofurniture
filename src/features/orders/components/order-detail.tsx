@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { StatusBadge } from "@/components/ui/status-badge";
-import { formatDate, statuses, type Order, type Status } from "./data";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { StatusBadge } from "@/shared/ui/status-badge";
+import { formatDate, statuses, type Order, type Status } from "@/features/workshop/data";
 
 /* «Retrasada» la decide la fecha, no el operario. */
 const choices: Status[] = ["pending", "active", "done"];

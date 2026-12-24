@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Icon, type IconName } from "@/components/icons";
-import { Button } from "@/components/ui/button";
-import { TextField } from "@/components/ui/field";
-import { Stepper } from "@/components/ui/stepper";
-import { formatDate } from "./data";
+import { Icon, type IconName } from "@/shared/icons";
+import { Button } from "@/shared/ui/button";
+import { TextField } from "@/shared/ui/field";
+import { Stepper } from "@/shared/ui/stepper";
+import { formatDate } from "@/features/workshop/data";
 
 const steps = ["Producto", "Cantidad", "Confirmar"];
 const titles = ["¿Qué vas a fabricar?", "¿Cuántas y para cuándo?", "Revisa la orden"];

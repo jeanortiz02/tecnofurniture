@@ -2,18 +2,19 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Icon } from "@/components/icons";
-import { PageHeader } from "@/components/page-header";
-import { statuses } from "@/components/production/data";
-import { EditOrder } from "@/components/production/edit-dialogs";
-import { OrderDetail } from "@/components/production/order-detail";
-import { OrderTable } from "@/components/production/order-table";
-import { useWorkshop } from "@/components/production/store";
-import { buttonClass } from "@/components/ui/button";
-import { ConfirmDialog } from "@/components/ui/dialog";
+import { Icon } from "@/shared/icons";
+import { PageHeader } from "@/shared/layout/page-header";
+import { statuses } from "@/features/workshop/data";
+import { EditOrder } from "@/features/orders/components/edit-order";
+import { OrderDetail } from "@/features/orders/components/order-detail";
+import { OrderTable } from "@/features/orders/components/order-table";
+import { useWorkshop } from "@/features/workshop/store";
+import { buttonClass } from "@/shared/ui/button";
+import { ConfirmDialog } from "@/shared/ui/dialog";
 
 export function OrdersView() {
-  const { orders, setStatus, removeOrder, show } = useWorkshop();
+  const { orders, setStatus, removeOrder, show, can } = useWorkshop();
+  const manage = can("orders.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
   const [openCode, setOpenCode] = useState("");
@@ -23,12 +24,14 @@ export function OrdersView() {
   return (
     <>
       <PageHeader title="Órdenes">
-        <Link href="/ordenes/nueva" className={buttonClass()}>
-          Nueva orden <Icon name="plus" className="size-4" />
-        </Link>
+        {manage && (
+          <Link href="/ordenes/nueva" className={buttonClass()}>
+            Nueva orden <Icon name="plus" className="size-4" />
+          </Link>
+        )}
       </PageHeader>
       <div className="space-y-6">
-        {open && (
+        {open && can("orders.status") && (
           <OrderDetail
             key={`${open.code}-${open.status}`}
             order={open}
@@ -40,13 +43,13 @@ export function OrdersView() {
         )}
         <OrderTable
           orders={orders}
-          onEdit={(order) => setEditing(order.code)}
-          onDelete={(order) => setDeleting(order.code)}
-          onOpen={(order) => {
+          onEdit={manage ? (order) => setEditing(order.code) : undefined}
+          onDelete={manage ? (order) => setDeleting(order.code) : undefined}
+          onOpen={can("orders.status") ? (order) => {
             setOpenCode(order.code);
             // El detalle está arriba de la tabla.
             window.scrollTo({ top: 0 });
-          }}
+          } : undefined}
         />
       </div>
       {edited && <EditOrder order={edited} onClose={() => setEditing("")} />}

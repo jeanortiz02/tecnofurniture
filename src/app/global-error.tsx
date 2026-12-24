@@ -1,7 +1,7 @@
 "use client";
 
-import { ErrorScreen } from "@/components/error-screen";
-import { Button } from "@/components/ui/button";
+import { ErrorScreen } from "@/shared/layout/error-screen";
+import { Button } from "@/shared/ui/button";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 

@@ -1,16 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { Icon } from "@/components/icons";
-import { PageHeader } from "@/components/page-header";
-import { AssignmentDialog, ResourceDialog } from "@/components/production/edit-dialogs";
-import { useWorkshop, type ResourceKind } from "@/components/production/store";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { ConfirmDialog } from "@/components/ui/dialog";
-import { RowActions } from "@/components/ui/row-actions";
-import { EmptyState } from "@/components/ui/states";
-import { StatusBadge } from "@/components/ui/status-badge";
+import { Icon } from "@/shared/icons";
+import { PageHeader } from "@/shared/layout/page-header";
+import { AssignmentDialog, ResourceDialog } from "@/features/resources/components/resource-dialogs";
+import { useWorkshop, type ResourceKind } from "@/features/workshop/store";
+import { Button } from "@/shared/ui/button";
+import { Card } from "@/shared/ui/card";
+import { ConfirmDialog } from "@/shared/ui/dialog";
+import { RowActions } from "@/shared/ui/row-actions";
+import { EmptyState } from "@/shared/ui/states";
+import { StatusBadge } from "@/shared/ui/status-badge";
 
 const initials = (name: string) =>
   name
@@ -20,7 +20,8 @@ const initials = (name: string) =>
     .join("");
 
 export function ResourcesView() {
-  const { orders, assignments, people, machines, removeAssignment, removeResource, show } = useWorkshop();
+  const { orders, assignments, people, machines, removeAssignment, removeResource, show, can } = useWorkshop();
+  const manage = can("resources.manage");
   // null: cerrado; "": asignación nueva; un nombre: editar la de esa persona.
   const [form, setForm] = useState<string | null>(null);
   const [deleting, setDeleting] = useState("");
@@ -33,7 +34,7 @@ export function ResourcesView() {
     { title: "Máquinas", names: machines, key: "machine" },
   ] as const;
 
-  const newButton = (
+  const newButton = manage && (
     <Button icon="plus" onClick={() => setForm("")}>
       Asignar a orden
     </Button>
@@ -56,7 +57,7 @@ export function ResourcesView() {
                       <span className="block font-display text-lg leading-6">{orders.find((order) => order.code === item.code)?.product}</span>
                       <span className="block font-mono text-xs text-fg-muted">{item.code}</span>
                     </p>
-                    <RowActions name={`la asignación de ${item.person}`} onEdit={() => setForm(item.person)} onDelete={() => setDeleting(item.person)} />
+                    {manage && <RowActions name={`la asignación de ${item.person}`} onEdit={() => setForm(item.person)} onDelete={() => setDeleting(item.person)} />}
                   </div>
                   <dl className="grid grid-cols-2 divide-x divide-line border-t border-line text-sm">
                     {[
@@ -89,9 +90,11 @@ export function ResourcesView() {
                   <p className="mr-auto text-xs text-fg-muted">
                     {free} de {rows.length} libres
                   </p>
+                  {manage && (
                   <Button variant="ghost" aria-label={`Agregar ${group.key === "person" ? "persona" : "máquina"}`} onClick={() => setResource({ kind: group.key, name: "" })}>
                     <Icon name="plus" className="size-4" /> Agregar
                   </Button>
+                  )}
                 </div>
                 <Card className="py-1!">
                   {rows.length === 0 && <p className="py-3 text-sm text-fg-muted">La lista está vacía. Usa «Agregar».</p>}
@@ -103,7 +106,7 @@ export function ResourcesView() {
                         </span>
                         <span className="min-w-0 flex-1 font-semibold">{name}</span>
                         <StatusBadge tone={busy ? "info" : "success"}>{busy ? busy.code : "Libre"}</StatusBadge>
-                        <RowActions name={name} onEdit={() => setResource({ kind: group.key, name })} onDelete={() => setRemoving({ kind: group.key, name })} />
+                        {manage && <RowActions name={name} onEdit={() => setResource({ kind: group.key, name })} onDelete={() => setRemoving({ kind: group.key, name })} />}
                       </li>
                     ))}
                   </ul>
