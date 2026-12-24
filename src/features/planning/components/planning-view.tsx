@@ -6,6 +6,7 @@ import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
 import { formatDate, statuses } from "@/features/workshop/data";
 import { EditSchedule } from "@/features/planning/components/edit-schedule";
+import { ScheduleTimeline } from "@/features/planning/components/schedule-timeline";
 import { ScheduleCalendar } from "@/features/planning/components/schedule-calendar";
 import { useWorkshop } from "@/features/workshop/store";
 import { ConfirmDialog } from "@/shared/ui/dialog";
@@ -76,6 +77,10 @@ export function PlanningView() {
           </section>
         )}
       </div>
+      <section className="mt-8 space-y-3">
+        <h2 className="font-display text-xl">Cronograma</h2>
+        <ScheduleTimeline />
+      </section>
       {editing && <EditSchedule code={editing} onClose={() => setEditing("")} />}
       <ConfirmDialog
         open={deleting !== ""}

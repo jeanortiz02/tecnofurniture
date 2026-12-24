@@ -85,6 +85,7 @@ Juego propio en `src/shared/icons.tsx`: retícula 24, trazo 1.5, extremos redond
 | Indicadores | `<StatCard href>`: toda la tarjeta abre la lista que resume, con una flecha |
 | Tablas | Encabezado espresso, cantidades a la derecha, quién tiene cada orden y con qué máquina, la fila entera abre el detalle |
 | Estado en la fila | Desplegable del color del estado. Salir de «Terminada» pide confirmación |
+| Cronograma | En Planificación, debajo del calendario y la agenda, por semana o mes: una barra por orden, del día programado a la entrega, del color del estado y con su nombre escrito |
 | Agenda | Cada orden programada muestra quién la tiene o «Sin asignar», y abre su detalle |
 | Detalle de orden | `/ordenes/OP-0000`: la orden y su estado a lo ancho; debajo, quién la tiene y la fecha en paralelo; al final, los comentarios |
 | Acciones de lista | Lápiz y papelera; eliminar siempre confirma |
