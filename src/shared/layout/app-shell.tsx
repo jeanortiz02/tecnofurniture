@@ -23,6 +23,8 @@ const sections: { href: string; icon: IconName; label: string; short?: string; n
   { href: "/bitacora", icon: "history", label: "Bitácora", needs: "audit.view" },
 ];
 
+const accountAction = "flex w-full items-center gap-3 px-3 py-3 text-left text-sm text-on-ink-muted transition-colors duration-300 hover:bg-on-ink/10 hover:text-on-ink";
+
 /** Barra lateral en escritorio y barra inferior en el teléfono. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -40,7 +42,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         Saltar al contenido
       </a>
       <div className="bg-espresso text-on-ink print:hidden">
-        <div className="p-4 md:sticky md:top-0">
+        {/* A toda la altura: el menú arriba y la cuenta fija abajo. */}
+        <div className="p-4 md:sticky md:top-0 md:flex md:h-dvh md:flex-col">
           <div className="flex items-center justify-between gap-3">
             <Logo className="mx-2 h-5" accent="text-caramel" />
             <button type="button" onClick={() => setChanging(true)} className="ml-auto p-2 text-xs text-on-ink-muted hover:text-on-ink md:hidden">
@@ -50,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Icon name="logout" className="size-4" /> Salir
             </button>
           </div>
-          <nav aria-label="Secciones" className="fixed inset-x-0 bottom-0 z-40 bg-ink md:static md:mt-8 md:bg-transparent">
+          <nav aria-label="Secciones" className="fixed inset-x-0 bottom-0 z-40 bg-ink md:static md:mt-8 md:min-h-0 md:flex-1 md:overflow-y-auto md:bg-transparent">
             <ul className="flex overflow-x-auto md:flex-col md:gap-1">
               {sections.filter((section) => !section.needs || can(section.needs)).map(({ href, icon, label, short }) => {
                 const current = href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -76,17 +79,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               })}
             </ul>
           </nav>
-          <div className="mt-8 space-y-2 border-t border-on-ink/15 pt-4 max-md:hidden">
-            <p className="px-3 text-sm">
-              <span className="block font-semibold">{user.name}</span>
-              <span className="block text-xs text-on-ink-muted">{roles[user.role]}</span>
-            </p>
-            <button type="button" onClick={() => setChanging(true)} className="w-full px-3 py-2 text-left text-sm text-on-ink-muted hover:text-on-ink">
-              Cambiar contraseña
-            </button>
-            <button type="button" onClick={signOut} className="flex w-full items-center gap-3 px-3 py-2.5 text-sm text-on-ink-muted hover:text-on-ink">
-              <Icon name="logout" /> Cerrar sesión
-            </button>
+          <div className="mt-4 border-t border-on-ink/15 pt-5 max-md:hidden">
+            <div className="flex items-center gap-3 bg-on-ink/5 p-3">
+              <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-caramel font-semibold text-ink">
+                {user.name.trim().charAt(0).toUpperCase()}
+              </span>
+              <p className="min-w-0 space-y-0.5">
+                <span className="block truncate text-sm font-semibold">{user.name}</span>
+                <span className="block truncate text-xs text-on-ink-muted">{roles[user.role]}</span>
+              </p>
+            </div>
+            <div className="mt-3 space-y-1">
+              <button type="button" onClick={() => setChanging(true)} className={accountAction}>
+                <Icon name="lock" /> Cambiar contraseña
+              </button>
+              <button type="button" onClick={signOut} className={accountAction}>
+                <Icon name="logout" /> Cerrar sesión
+              </button>
+            </div>
           </div>
         </div>
       </div>
