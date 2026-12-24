@@ -80,8 +80,22 @@ Juego propio en `components/icons.tsx`: retícula 24, trazo 1.5, extremos redond
 | `ui/stat-card.tsx` | Indicadores; máximo uno destacado |
 | `ui/status-badge.tsx` | Estados con texto |
 | `ui/stock-meter.tsx` | Nivel de materiales |
-| `ui/field.tsx` | Campo con etiqueta y error |
+| `ui/field.tsx` | Texto, fecha, cantidad con unidad y selector, con etiqueta y error |
 | `ui/stepper.tsx` | Progreso de un flujo |
+| `ui/states.tsx` | Cargando, vacío y error |
+| `ui/dialog.tsx` | Confirmar acciones delicadas |
+| `ui/toast.tsx` | Aviso breve tras guardar |
+
+### Tareas del taller (`components/production/`)
+
+| Archivo | Historia |
+|---|---|
+| `schedule-calendar.tsx` | 1. Programar una orden |
+| `order-table.tsx` | Buscar y filtrar órdenes |
+| `order-detail.tsx` | 3. Actualizar el estado |
+| `material-entry.tsx` | 4. Entrada de material |
+| `finished-product.tsx` | 5. Producto terminado |
+| `resource-assign.tsx` | 6. Asignar personal y máquina |
 
 Cada componente hace una sola cosa y las variantes se añaden sin cambiar quien lo usa.
 

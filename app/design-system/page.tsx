@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { AppPreview } from "./app-preview";
 import { OrderWizard } from "./order-wizard";
+import { WorkshopDemo } from "./workshop-demo";
 
 export const metadata: Metadata = { title: "Design system | TecnoFurniture" };
 
@@ -132,6 +133,10 @@ export default function DesignSystemPage() {
           </div>
         </Section>
       </div>
+
+      <Section title="Tareas del taller">
+        <WorkshopDemo />
+      </Section>
 
       <footer className="relative isolate p-4 sm:p-10">
         <WoodRings className="absolute inset-0 -z-10 h-full w-full" />

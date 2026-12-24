@@ -12,6 +12,9 @@ const paths = {
   arrow: "M5 12h14M13 6l6 6-6 6",
   check: "M5 12.5l4.5 4.5L19 7.5",
   alert: "M12 4l9 16H3zM12 10v4M12 17v.5",
+  close: "M6 6l12 12M18 6L6 18",
+  retry: "M19 12a7 7 0 1 1-2.1-5M17 3v4h-4",
+  back: "M19 12H5M11 6l-6 6 6 6",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4 4",
 };
 
