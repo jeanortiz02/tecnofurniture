@@ -2,11 +2,12 @@
 
 import { createContext, useContext, useState } from "react";
 import { useToast } from "@/components/ui/toast";
-import { sampleOrders, sampleStock, type Order, type Status } from "./data";
+import { machines as sampleMachines, people as samplePeople, sampleOrders, sampleStock, type Order, type Status } from "./data";
 
 type Material = (typeof sampleStock)[number];
 type Finished = { code: string; product: string; quantity: number };
 type Assignment = { code: string; person: string; machine: string };
+export type ResourceKind = "person" | "machine";
 
 /* Estado compartido entre pantallas. Vive en memoria: al recargar vuelve a los datos de ejemplo.
    Al conectar la base de datos, solo cambia este archivo. */
@@ -18,11 +19,14 @@ function useWorkshopState() {
   const [planned, setPlanned] = useState<Record<string, string>>({ "OP-0142": "2027-01-06" });
   // Un código no se reutiliza aunque se elimine su orden.
   const [lastCode, setLastCode] = useState(() => Math.max(...sampleOrders.map((order) => Number(order.code.slice(3)))));
+  const [resources, setResources] = useState<Record<ResourceKind, string[]>>({ person: samplePeople, machine: sampleMachines });
   const { show, toast } = useToast();
 
   return {
     orders,
     stock,
+    people: resources.person,
+    machines: resources.machine,
     finished,
     planned,
     // Una orden terminada libera a su persona y su máquina.
@@ -80,6 +84,19 @@ function useWorkshopState() {
     },
     removeAssignment(person: string) {
       setAssignments(assignments.filter((item) => item.person !== person));
+    },
+    addResource(kind: ResourceKind, name: string) {
+      setResources({ ...resources, [kind]: [...resources[kind], name] });
+    },
+    // El cambio de nombre llega también a sus asignaciones.
+    renameResource(kind: ResourceKind, name: string, next: string) {
+      setResources({ ...resources, [kind]: resources[kind].map((item) => (item === name ? next : item)) });
+      setAssignments(assignments.map((item) => (item[kind] === name ? { ...item, [kind]: next } : item)));
+    },
+    // Su asignación se borra con él, así que la otra parte queda libre.
+    removeResource(kind: ResourceKind, name: string) {
+      setResources({ ...resources, [kind]: resources[kind].filter((item) => item !== name) });
+      setAssignments(assignments.filter((item) => item[kind] !== name));
     },
     assign(entry: Assignment) {
       setAssignments([...assignments, entry]);

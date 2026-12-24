@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SelectField } from "@/components/ui/field";
-import { machines, people, type Order } from "./data";
+import type { Order } from "./data";
 import { useWorkshop } from "./store";
 
 /** Historia 6: orden → recurso → confirmar. Lo ocupado no se puede elegir. */
@@ -12,7 +12,7 @@ export function ResourceAssign({ orders, onSaved }: { orders: Order[]; onSaved: 
   const [code, setCode] = useState("");
   const [person, setPerson] = useState("");
   const [machine, setMachine] = useState("");
-  const { assignments, assign } = useWorkshop();
+  const { assignments, assign, people, machines } = useWorkshop();
   const busy: Record<string, string> = Object.fromEntries(
     assignments.flatMap((item) => [
       [item.person, item.code],

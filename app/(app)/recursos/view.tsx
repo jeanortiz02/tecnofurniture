@@ -3,9 +3,8 @@
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { PageHeader } from "@/components/page-header";
-import { machines, people } from "@/components/production/data";
-import { AssignmentDialog } from "@/components/production/edit-dialogs";
-import { useWorkshop } from "@/components/production/store";
+import { AssignmentDialog, ResourceDialog } from "@/components/production/edit-dialogs";
+import { useWorkshop, type ResourceKind } from "@/components/production/store";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { ConfirmDialog } from "@/components/ui/dialog";
@@ -16,14 +15,18 @@ import { StatusBadge } from "@/components/ui/status-badge";
 const initials = (name: string) =>
   name
     .split(" ")
+    .slice(0, 2)
     .map((word) => word[0])
     .join("");
 
 export function ResourcesView() {
-  const { orders, assignments, removeAssignment, show } = useWorkshop();
+  const { orders, assignments, people, machines, removeAssignment, removeResource, show } = useWorkshop();
   // null: cerrado; "": asignación nueva; un nombre: editar la de esa persona.
   const [form, setForm] = useState<string | null>(null);
   const [deleting, setDeleting] = useState("");
+  const [resource, setResource] = useState<{ kind: ResourceKind; name: string } | null>(null);
+  const [removing, setRemoving] = useState<{ kind: ResourceKind; name: string } | null>(null);
+  const removingBusy = removing && assignments.find((item) => item[removing.kind] === removing.name);
 
   const groups = [
     { title: "Personal", names: people, key: "person" },
@@ -81,13 +84,17 @@ export function ResourcesView() {
             const free = rows.filter((row) => !row.busy).length;
             return (
               <section key={group.key} className="space-y-3">
-                <div className="flex items-baseline justify-between gap-3">
+                <div className="flex items-center gap-3">
                   <h2 className="font-display text-xl">{group.title}</h2>
-                  <p className="text-xs text-fg-muted">
+                  <p className="mr-auto text-xs text-fg-muted">
                     {free} de {rows.length} libres
                   </p>
+                  <Button variant="ghost" aria-label={`Agregar ${group.key === "person" ? "persona" : "máquina"}`} onClick={() => setResource({ kind: group.key, name: "" })}>
+                    <Icon name="plus" className="size-4" /> Agregar
+                  </Button>
                 </div>
                 <Card className="py-1!">
+                  {rows.length === 0 && <p className="py-3 text-sm text-fg-muted">La lista está vacía. Usa «Agregar».</p>}
                   <ul className="divide-y divide-line">
                     {rows.map(({ name, busy }) => (
                       <li key={name} className="flex items-center gap-3 py-3 text-sm">
@@ -96,6 +103,7 @@ export function ResourcesView() {
                         </span>
                         <span className="min-w-0 flex-1 font-semibold">{name}</span>
                         <StatusBadge tone={busy ? "info" : "success"}>{busy ? busy.code : "Libre"}</StatusBadge>
+                        <RowActions name={name} onEdit={() => setResource({ kind: group.key, name })} onDelete={() => setRemoving({ kind: group.key, name })} />
                       </li>
                     ))}
                   </ul>
@@ -106,6 +114,24 @@ export function ResourcesView() {
         </div>
       </div>
       {form !== null && <AssignmentDialog person={form} onClose={() => setForm(null)} />}
+      {resource && <ResourceDialog {...resource} onClose={() => setResource(null)} />}
+      <ConfirmDialog
+        open={removing !== null}
+        danger
+        title={`¿Eliminar ${removing?.name}?`}
+        description={
+          removingBusy
+            ? `Está en ${removingBusy.code}: esa asignación también se borra. No se puede deshacer.`
+            : "Se quita de la lista. No se puede deshacer."
+        }
+        confirmLabel="Sí, eliminar"
+        onClose={() => setRemoving(null)}
+        onConfirm={() => {
+          if (!removing) return;
+          removeResource(removing.kind, removing.name);
+          show(`${removing.name} eliminado`);
+        }}
+      />
       <ConfirmDialog
         open={deleting !== ""}
         danger

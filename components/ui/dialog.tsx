@@ -28,7 +28,11 @@ export function ConfirmDialog({ open, title, description, confirmLabel, danger, 
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      // Solo Escape: el evento `close` llega tarde y podía cerrar la siguiente confirmación.
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
       aria-labelledby={titleId}
       className="m-auto w-[min(26rem,calc(100%-2rem))] border border-line bg-surface p-6 text-fg shadow-lift backdrop:bg-ink/60"
     >

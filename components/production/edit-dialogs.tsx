@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { NumberField, SelectField, TextField } from "@/components/ui/field";
 import { FormDialog } from "@/components/ui/form-dialog";
-import { machines, people, products, type Order } from "./data";
+import { products, type Order } from "./data";
 import { useMaterialForm } from "./material-form";
-import { useWorkshop } from "./store";
+import { useWorkshop, type ResourceKind } from "./store";
 
 /* Un diálogo por cada cosa que se puede crear. Todos se montan solo mientras se edita. */
 
@@ -112,7 +112,7 @@ export function EditSchedule({ code, onClose }: Props & { code: string }) {
 
 /** Sin `person` crea una asignación; con `person` edita la suya. */
 export function AssignmentDialog({ person = "", onClose }: Props & { person?: string }) {
-  const { assignments, orders, assign, updateAssignment, show } = useWorkshop();
+  const { assignments, orders, people, machines, assign, updateAssignment, show } = useWorkshop();
   const current = assignments.find((item) => item.person === person);
   const [code, setCode] = useState(current?.code ?? "");
   const [nextPerson, setNextPerson] = useState(person);
@@ -148,6 +148,40 @@ export function AssignmentDialog({ person = "", onClose }: Props & { person?: st
       />
       <SelectField id="edit-assign-person" label="Persona" value={nextPerson} onChange={(e) => setNextPerson(e.target.value)} options={options(people, "person")} />
       <SelectField id="edit-assign-machine" label="Máquina" value={machine} onChange={(e) => setMachine(e.target.value)} options={options(machines, "machine")} />
+    </FormDialog>
+  );
+}
+
+/** Sin `name` agrega una persona o máquina; con `name` la renombra. */
+export function ResourceDialog({ kind, name = "", onClose }: Props & { kind: ResourceKind; name?: string }) {
+  const { people, machines, addResource, renameResource, show } = useWorkshop();
+  const [value, setValue] = useState(name);
+  const noun = kind === "person" ? "persona" : "máquina";
+
+  const clean = value.trim().replace(/\s+/g, " ");
+  const names = kind === "person" ? people : machines;
+  const repeated = names.some((item) => item !== name && item.toLowerCase() === clean.toLowerCase());
+
+  return (
+    <FormDialog
+      title={name ? `Editar ${noun}` : `Agregar ${noun}`}
+      submitLabel={name ? "Guardar cambios" : "Agregar"}
+      valid={clean !== "" && !repeated}
+      onClose={onClose}
+      onSave={() => {
+        if (name) renameResource(kind, name, clean);
+        else addResource(kind, clean);
+        show(name ? `${clean}: cambios guardados` : `${clean} agregado`);
+      }}
+    >
+      <TextField
+        id="resource-name"
+        label="Nombre"
+        autoFocus
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        error={repeated ? `Ya existe una ${noun} con ese nombre.` : undefined}
+      />
     </FormDialog>
   );
 }
