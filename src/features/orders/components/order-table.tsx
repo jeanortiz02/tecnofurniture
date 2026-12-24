@@ -17,6 +17,8 @@ const statusOptions = [
 
 type OrderTableProps = {
   orders: Order[];
+  /** Filtro con el que se abre la tabla. */
+  initialStatus?: Status;
   onOpen?: (order: Order) => void;
   onEdit?: (order: Order) => void;
   onDelete?: (order: Order) => void;
@@ -24,9 +26,9 @@ type OrderTableProps = {
   onStatus?: (order: Order, status: Status) => void;
 };
 
-export function OrderTable({ orders, onOpen, onEdit, onDelete, onStatus }: OrderTableProps) {
+export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, onStatus }: OrderTableProps) {
   const [query, setQuery] = useState("");
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] = useState<string>(initialStatus ?? "all");
 
   const text = query.trim().toLowerCase();
   const visible = orders.filter(

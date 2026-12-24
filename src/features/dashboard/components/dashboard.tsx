@@ -26,9 +26,9 @@ export function Dashboard() {
         )}
       </PageHeader>
       <div className="grid gap-3 sm:grid-cols-3">
-        <StatCard featured icon="orders" label="En proceso" value={count("active")} />
-        <StatCard icon="alert" label="Retrasadas" value={count("late")} />
-        <StatCard icon="products" label="Terminados (und)" value={String(units)} />
+        <StatCard featured icon="orders" label="En proceso" value={count("active")} href="/ordenes?estado=active" />
+        <StatCard icon="alert" label="Retrasadas" value={count("late")} href="/ordenes?estado=late" />
+        <StatCard icon="products" label="Terminados (und)" value={String(units)} href="/terminados" />
       </div>
       {low.length > 0 && (
         <Card className="space-y-4">

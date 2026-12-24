@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
-import { statuses } from "@/features/workshop/data";
+import { statuses, type Status } from "@/features/workshop/data";
 import { ReopenDialog } from "@/features/orders/components/reopen-dialog";
 import { EditOrder } from "@/features/orders/components/edit-order";
 import { OrderDetail } from "@/features/orders/components/order-detail";
@@ -16,6 +17,9 @@ import { ConfirmDialog } from "@/shared/ui/dialog";
 export function OrdersView() {
   const { orders, setStatus, removeOrder, show, can } = useWorkshop();
   const manage = can("orders.manage");
+  // El Panel abre esta pantalla ya filtrada: /ordenes?estado=late
+  const requested = useSearchParams().get("estado") ?? "";
+  const initialStatus = Object.hasOwn(statuses, requested) ? (requested as Status) : undefined;
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
   const [reopening, setReopening] = useState<{ code: string; to: "active" | "pending" }>({ code: "", to: "active" });
@@ -45,6 +49,8 @@ export function OrdersView() {
           />
         )}
         <OrderTable
+          key={initialStatus ?? "all"}
+          initialStatus={initialStatus}
           orders={orders}
           onStatus={
             can("orders.status")

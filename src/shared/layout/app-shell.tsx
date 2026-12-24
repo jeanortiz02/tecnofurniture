@@ -111,15 +111,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </ul>
           </nav>
           <div className="mt-4 border-t border-line pt-5 max-md:hidden">
-            <div className="flex items-center gap-3 bg-accent-soft p-3">
-              <span aria-hidden className="grid size-10 shrink-0 place-items-center bg-walnut font-semibold text-on-ink">
-                {user.name.trim().charAt(0).toUpperCase()}
-              </span>
-              <p className="min-w-0 space-y-0.5">
-                <span className="block truncate text-sm font-semibold">{user.name}</span>
-                <span className="block truncate text-xs text-fg-muted">{roles[user.role]}</span>
-              </p>
-            </div>
+            <p className="space-y-0.5 px-3">
+              <span className="block truncate text-sm font-semibold">{user.name}</span>
+              <span className="block truncate text-xs text-fg-muted">{roles[user.role]}</span>
+            </p>
             <div className="mt-3 space-y-1">
               <button type="button" onClick={() => setChanging(true)} className={accountAction}>
                 <Icon name="lock" /> Cambiar contraseña
