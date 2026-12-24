@@ -21,6 +21,8 @@ const palette = [
 const surfaces = [
   ["Espresso", "bg-espresso"],
   ["Nogal", "bg-walnut"],
+  ["Arena", "bg-surface bg-sand"],
+  ["Menú", "bg-surface bg-sidebar"],
   ["Lino", "bg-linen"],
   ["Veta", "bg-surface texture-grain"],
   ["Vidrio", "glass"],
@@ -68,7 +70,7 @@ export default function DesignSystemPage() {
             </li>
           ))}
         </ul>
-        <ul className="grid grid-cols-2 gap-3 bg-walnut p-3 md:grid-cols-5">
+        <ul className="grid grid-cols-2 gap-3 bg-walnut p-3 md:grid-cols-4">
           {surfaces.map(([name, surface]) => (
             <li key={name} className="space-y-2">
               <div className={`h-28 border border-line ${surface}`} />

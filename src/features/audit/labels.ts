@@ -27,16 +27,18 @@ export const actions: Record<string, string> = {
   "user.update": "Editó un usuario",
   "user.remove": "Eliminó un usuario",
   "data.seed": "Cargó datos de ejemplo",
+  "comment.add": "Comentó una orden",
+  "comment.remove": "Eliminó un comentario",
 };
 
 export const tables: Record<string, string> = {
   orders: "Orden", materials: "Material", people: "Persona", machines: "Máquina", assignments: "Asignación",
-  schedule: "Calendario", finished: "Terminado", suppliers: "Proveedor", reports: "Reporte", users: "Usuario",
+  schedule: "Calendario", finished: "Terminado", suppliers: "Proveedor", reports: "Reporte", users: "Usuario", comments: "Comentario",
 };
 
 export const fields: Record<string, string> = {
   code: "orden", product: "producto", quantity: "cantidad", due: "entrega", status: "estado", name: "nombre",
   unit: "unidad", minimum: "mínimo", person: "persona", machine: "máquina", date: "fecha", contact: "contacto",
   phone: "teléfono", email: "correo", supplies: "suministra", role: "rol", type: "tipo", from: "desde", to: "hasta",
-  password: "contraseña",
+  password: "contraseña", author: "autor", text: "texto",
 };

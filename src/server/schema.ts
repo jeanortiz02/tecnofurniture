@@ -22,6 +22,9 @@ CREATE TABLE IF NOT EXISTS suppliers (
 CREATE TABLE IF NOT EXISTS reports (
   id text PRIMARY KEY, seq bigserial, type text NOT NULL, from_date date, to_date date,
   created_at timestamptz NOT NULL, created_by text NOT NULL, col_names jsonb NOT NULL, data_rows jsonb NOT NULL);
+CREATE TABLE IF NOT EXISTS comments (
+  id text PRIMARY KEY, seq bigserial, code text NOT NULL REFERENCES orders(code) ON DELETE CASCADE,
+  author text NOT NULL, body text NOT NULL CHECK (char_length(body) BETWEEN 1 AND 500), created_at timestamptz NOT NULL);
 CREATE TABLE IF NOT EXISTS counters (name text PRIMARY KEY, value int NOT NULL);
 
 CREATE TABLE IF NOT EXISTS audit_log (

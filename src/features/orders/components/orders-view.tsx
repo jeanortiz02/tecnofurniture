@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
 import { statuses, type Status } from "@/features/workshop/data";
 import { ReopenDialog } from "@/features/orders/components/reopen-dialog";
 import { EditOrder } from "@/features/orders/components/edit-order";
-import { OrderDetail } from "@/features/orders/components/order-detail";
 import { OrderTable } from "@/features/orders/components/order-table";
 import { useWorkshop } from "@/features/workshop/store";
 import { buttonClass } from "@/shared/ui/button";
@@ -23,8 +22,7 @@ export function OrdersView() {
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
   const [reopening, setReopening] = useState<{ code: string; to: "active" | "pending" }>({ code: "", to: "active" });
-  const [openCode, setOpenCode] = useState("");
-  const open = orders.find((order) => order.code === openCode);
+  const router = useRouter();
   const edited = orders.find((order) => order.code === editing);
 
   return (
@@ -37,17 +35,6 @@ export function OrdersView() {
         )}
       </PageHeader>
       <div className="space-y-6">
-        {open && can("orders.status") && (
-          <OrderDetail
-            key={`${open.code}-${open.status}`}
-            order={open}
-            onReopen={() => setReopening({ code: open.code, to: "active" })}
-            onSave={(status) => {
-              setStatus(open.code, status);
-              show(`${open.code}: ${statuses[status].label}`);
-            }}
-          />
-        )}
         <OrderTable
           key={initialStatus ?? "all"}
           initialStatus={initialStatus}
@@ -67,11 +54,7 @@ export function OrdersView() {
           }
           onEdit={manage ? (order) => setEditing(order.code) : undefined}
           onDelete={manage ? (order) => setDeleting(order.code) : undefined}
-          onOpen={can("orders.status") ? (order) => {
-            setOpenCode(order.code);
-            // El detalle está arriba de la tabla.
-            window.scrollTo({ top: 0 });
-          } : undefined}
+          onOpen={(order) => router.push(`/ordenes/${order.code}`)}
         />
       </div>
       <ReopenDialog {...reopening} onClose={() => setReopening({ code: "", to: "active" })} />

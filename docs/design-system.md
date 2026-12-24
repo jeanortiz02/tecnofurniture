@@ -8,9 +8,10 @@ App de gestión de producción para **Carpintería Los Pinos**. Muestrario en vi
 
 1. **Lo esencial.** Una acción principal por pantalla y poco texto.
 2. **Pasos cortos.** Máximo 3 pasos por tarea.
-3. **Respirar.** Mucho espacio en blanco; las tarjetas agrupan.
-4. **Materia con gradientes.** Espresso y nogal en encabezados; menú lateral blanco (`bg-sidebar`) con la sección activa en nogal; arena (`bg-sand`) en tarjetas. Sin franjas de color en los bordes. La textura, nunca detrás de datos.
-5. **Accesible.** WCAG 2.1 AA, teclado y ningún estado solo por color.
+3. **Respirar.** Mucho espacio entre bloques; las tarjetas agrupan.
+4. **Materia con gradientes.** La profundidad sale de gradientes y sombras, nunca de franjas o barras de color en los bordes ni junto a los títulos.
+5. **Que se note el clic.** Todo lo pulsable enseña la mano y reacciona al pasar el ratón.
+6. **Accesible.** WCAG 2.1 AA, teclado y ningún estado solo por color.
 
 ## Logo
 
@@ -38,11 +39,15 @@ Tema claro único, con zonas oscuras espresso. No hay modo oscuro.
 
 | Recurso | Cómo | Dónde |
 |---|---|---|
-| Espresso | `bg-espresso` | Encabezados, indicador destacado, cierre |
-| Nogal | `bg-walnut` | Barras de stock |
+| Espresso | `bg-espresso` | Banda de título, cabecera de calendario, detalle de orden y tablas, indicador destacado |
+| Nogal | `bg-walnut` | Sección activa del menú, cabeceras de asignaciones y proveedores, barras de stock |
+| Arena | `bg-sand` | Tarjetas, listas, tablas, agenda y ventanas emergentes |
+| Menú | `bg-sidebar` | Barra lateral: blanco que baja hacia arena |
 | Lino | `bg-linen` | Fondos suaves |
 | Veta | `texture-grain` | Estados vacíos |
-| Anillos | `<WoodRings />` | Portada y acceso |
+| Anillos | `<WoodRings />` | Acceso, errores y muestrario |
+
+`bg-sand` va sobre `bg-surface`. La textura, nunca detrás de datos.
 
 Fotografía (pendiente de elegir): luz lateral cálida, madera en primer plano, manos trabajando, fondos neutros. Sirve para acceso, estados vacíos y fichas de producto. Nunca detrás de texto sin un velo oscuro.
 
@@ -71,31 +76,56 @@ Escala: 48 portada · 30 sección · 24 pantalla · 14 interfaz · 12 ayuda.
 
 Juego propio en `src/shared/icons.tsx`: retícula 24, trazo 1.5, extremos redondeados, sin relleno. Un icono nuevo sigue las mismas reglas. Sin texto visible, el botón lleva `aria-label`.
 
+## Patrones de pantalla
+
+| Patrón | Cómo |
+|---|---|
+| Menú | Blanco, en tres bloques con margen: Taller, Almacén y Gestión. Abajo, nombre y rol sin caja, «Cambiar contraseña» y «Cerrar sesión». En el teléfono, barra inferior deslizable |
+| Título | `<PageHeader>`: banda espresso con el botón principal en claro |
+| Indicadores | `<StatCard href>`: toda la tarjeta abre la lista que resume, con una flecha |
+| Tablas | Encabezado espresso, cantidades a la derecha, quién tiene cada orden, la fila entera abre el detalle |
+| Estado en la fila | Desplegable del color del estado. Salir de «Terminada» pide confirmación |
+| Agenda | Cada orden programada muestra quién la tiene o «Sin asignar», y abre su detalle |
+| Detalle de orden | `/ordenes/OP-0000`: la orden y su estado a lo ancho; debajo, quién la tiene y la fecha en paralelo; al final, los comentarios |
+| Acciones de lista | Lápiz y papelera; eliminar siempre confirma |
+| Desplegables | Flecha propia centrada, definida una sola vez en `globals.css` |
+| Guardado | Aviso «Guardando…» o «Actualizando…» arriba |
+
 ## Componentes
 
 | Archivo | Para qué |
 |---|---|
 | `shared/ui/button.tsx` | Acciones: `primary`, `secondary`, `ghost`, `light`, `danger` |
-| `shared/ui/card.tsx` | Agrupar contenido |
-| `shared/ui/stat-card.tsx` | Indicadores; máximo uno destacado |
+| `shared/ui/card.tsx` | Agrupar contenido sobre gradiente arena |
+| `shared/ui/stat-card.tsx` | Indicadores; máximo uno destacado; pueden ser enlace |
 | `shared/ui/status-badge.tsx` | Estados con texto |
 | `shared/ui/stock-meter.tsx` | Nivel de materiales |
 | `shared/ui/field.tsx` | Texto, fecha, cantidad con unidad y selector, con etiqueta y error |
-| `shared/ui/stepper.tsx` | Progreso de un flujo |
+| `shared/ui/stepper.tsx` | Progreso de un flujo: en columna sobre espresso |
 | `shared/ui/states.tsx` | Cargando, vacío y error |
 | `shared/ui/dialog.tsx` | Confirmar acciones delicadas |
+| `shared/ui/form-dialog.tsx` | Editar en una ventana |
+| `shared/ui/row-actions.tsx` | Editar y eliminar un elemento |
 | `shared/ui/toast.tsx` | Aviso breve tras guardar |
+| `shared/layout/app-shell.tsx` | Menú y cuenta |
+| `shared/layout/page-header.tsx` | Banda de título |
+| `shared/layout/error-screen.tsx` | 404 y errores a pantalla completa |
 
-### Tareas del taller (`src/features/*/components/`)
+### Funcionalidades (`src/features/*/components/`)
 
-| Archivo | Historia |
+| Carpeta | Contiene |
 |---|---|
-| `schedule-calendar.tsx` | 1. Programar una orden |
-| `order-table.tsx` | Buscar y filtrar órdenes |
-| `order-detail.tsx` | 3. Actualizar el estado |
-| `material-entry.tsx` | 4. Entrada de material |
-| `finished-product.tsx` | 5. Producto terminado |
-| `resource-assign.tsx` | 6. Asignar personal y máquina |
+| `dashboard` | Panel con indicadores, stock bajo y órdenes por persona (barras de nogal con etiqueta directa) |
+| `planning` | Calendario y agenda |
+| `orders` | Tabla, estado en la fila, pantalla de detalle con la asignación y asistente de 3 pasos |
+| `inventory` | Materiales: crear, editar y registrar entradas |
+| `finished` | Productos terminados |
+| `resources` | Personal, máquinas y asignaciones |
+| `suppliers` | Proveedores |
+| `reports` | Generar, ver, imprimir y descargar |
+| `users` | Cuentas y roles |
+| `audit` | Bitácora |
+| `auth` | Acceso y cambio de contraseña |
 
 Cada componente hace una sola cosa y las variantes se añaden sin cambiar quien lo usa.
 

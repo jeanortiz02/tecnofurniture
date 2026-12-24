@@ -14,6 +14,7 @@ export const collections = {
   schedule: { key: "code", newestFirst: false, rows: (s: WorkshopState): Row[] => Object.entries(s.planned).map(([code, date]) => ({ code, date })) },
   finished: { key: "code", newestFirst: true, rows: (s: WorkshopState): Row[] => s.finished },
   suppliers: { key: "id", newestFirst: false, rows: (s: WorkshopState): Row[] => s.suppliers },
+  comments: { key: "id", newestFirst: false, rows: (s: WorkshopState): Row[] => s.comments },
   reports: { key: "id", newestFirst: true, rows: (s: WorkshopState): Row[] => s.reports },
 };
 export type Collection = keyof typeof collections;

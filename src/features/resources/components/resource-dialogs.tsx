@@ -7,10 +7,10 @@ import { useWorkshop, type ResourceKind } from "@/features/workshop/store";
 
 type Props = { onClose: () => void };
 
-export function AssignmentDialog({ person = "", onClose }: Props & { person?: string }) {
+export function AssignmentDialog({ person = "", code: preselected = "", onClose }: Props & { person?: string; code?: string }) {
   const { assignments, orders, people, machines, assign, updateAssignment, show } = useWorkshop();
   const current = assignments.find((item) => item.person === person);
-  const [code, setCode] = useState(current?.code ?? "");
+  const [code, setCode] = useState(current?.code ?? preselected);
   const [nextPerson, setNextPerson] = useState(person);
   const [machine, setMachine] = useState(current?.machine ?? "");
 

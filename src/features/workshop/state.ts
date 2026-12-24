@@ -5,6 +5,7 @@ export type Material = (typeof sampleStock)[number];
 export type Finished = { code: string; product: string; quantity: number };
 export type Assignment = { code: string; person: string; machine: string };
 export type Supplier = { id: string; name: string; contact: string; phone: string; email: string; supplies: string };
+export type Comment = { id: string; code: string; author: string; text: string; createdAt: string };
 export type ResourceKind = "person" | "machine";
 
 export const reportTypes = {
@@ -40,6 +41,8 @@ export type WorkshopState = {
   machines: string[];
   suppliers: Supplier[];
   reports: Report[];
+  comments: Comment[];
+  lastComment: number;
   lastOrder: number;
   lastSupplier: number;
   lastReport: number;
@@ -56,6 +59,8 @@ export function initialState(): WorkshopState {
     machines,
     suppliers: [],
     reports: [],
+    comments: [],
+    lastComment: 0,
     lastOrder: Math.max(...sampleOrders.map((order) => Number(order.code.slice(3)))),
     lastSupplier: 0,
     lastReport: 0,

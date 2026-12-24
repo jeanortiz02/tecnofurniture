@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
 import { formatDate, statuses } from "@/features/workshop/data";
 import { EditSchedule } from "@/features/planning/components/edit-schedule";
@@ -14,7 +16,7 @@ import { EmptyState } from "@/shared/ui/states";
 const month = new Intl.DateTimeFormat("es", { month: "short" });
 
 export function PlanningView() {
-  const { orders, planned, unschedule, show, can } = useWorkshop();
+  const { orders, planned, assignments, unschedule, show, can } = useWorkshop();
   const manage = can("planning.manage");
   const [editing, setEditing] = useState("");
   const [deleting, setDeleting] = useState("");
@@ -36,6 +38,7 @@ export function PlanningView() {
             <ul className="space-y-2">
               {agenda.map(([code, date]) => {
                 const order = orders.find((item) => item.code === code);
+                const workers = assignments.filter((item) => item.code === code).map((item) => item.person);
                 return (
                   <li key={code} className="flex items-stretch border border-line bg-surface bg-sand text-sm shadow-soft transition-shadow duration-300 hover:shadow-lift">
                     <p className="flex w-16 shrink-0 flex-col items-center justify-center bg-espresso py-3 text-on-ink">
@@ -49,11 +52,19 @@ export function PlanningView() {
                     </p>
                     <div className="flex min-w-0 flex-1 items-center gap-2 py-2 pl-3 pr-1">
                       <div className="min-w-0 flex-1 space-y-1">
-                        <p className="truncate font-semibold">{order?.product}</p>
+                        <Link href={`/ordenes/${code}`} className="block truncate font-semibold underline-offset-4 hover:text-accent hover:underline">
+                          {order?.product}
+                        </Link>
                         <p className="font-mono text-xs text-fg-muted">
                           {code}
                           {order && ` · ${order.quantity} und`}
                         </p>
+                        {order && order.status !== "done" && (
+                          <p className="flex items-center gap-1.5 text-xs">
+                            <Icon name="resources" className="size-3.5 text-accent" />
+                            {workers.length > 0 ? <span className="font-semibold">{workers.join(", ")}</span> : <span className="text-fg-muted">Sin asignar</span>}
+                          </p>
+                        )}
                         {order && <StatusBadge tone={statuses[order.status].tone}>{statuses[order.status].label}</StatusBadge>}
                       </div>
                       {manage && <RowActions stacked name={`la fecha de ${code}`} onEdit={() => setEditing(code)} onDelete={() => setDeleting(code)} />}

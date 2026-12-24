@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useWorkshop } from "@/features/workshop/store";
 import { Icon } from "@/shared/icons";
 import { Button } from "@/shared/ui/button";
 import { SelectField, TextField } from "@/shared/ui/field";
@@ -28,6 +29,12 @@ type OrderTableProps = {
 
 export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, onStatus }: OrderTableProps) {
   const [query, setQuery] = useState("");
+  const { assignments } = useWorkshop();
+  const workers = (code: string) =>
+    assignments
+      .filter((item) => item.code === code)
+      .map((item) => item.person)
+      .join(", ");
   const [status, setStatus] = useState<string>(initialStatus ?? "all");
 
   const text = query.trim().toLowerCase();
@@ -65,8 +72,8 @@ export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, on
             <caption className="sr-only">Órdenes de producción</caption>
             <thead className="bg-espresso text-xs text-on-ink">
               <tr>
-                {["Orden", "Cantidad", "Entrega", "Estado"].map((heading) => (
-                  <th key={heading} scope="col" className={`px-3 py-3 font-semibold sm:px-4 ${heading === "Cantidad" || heading === "Entrega" ? "max-sm:hidden" : ""} ${heading === "Cantidad" ? "w-28 text-right" : ""}`}>
+                {["Orden", "Cantidad", "Entrega", "Asignada a", "Estado"].map((heading) => (
+                  <th key={heading} scope="col" className={`px-3 py-3 font-semibold sm:px-4 ${heading === "Cantidad" || heading === "Entrega" || heading === "Asignada a" ? "max-sm:hidden" : ""} ${heading === "Cantidad" ? "w-28 text-right" : ""}`}>
                     {heading}
                   </th>
                 ))}
@@ -97,6 +104,7 @@ export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, on
                           <span className="block font-semibold underline-offset-4 group-hover/row:text-accent group-hover/row:underline group-focus-visible:underline">{order.product}</span>
                           <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
                           <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
+                          {workers(order.code) && <span className="block text-xs font-semibold sm:hidden">{workers(order.code)}</span>}
                         </span>
                         <Icon name="arrow" className="size-4 text-accent transition-transform duration-300 ease-calm group-hover/row:translate-x-1.5" />
                       </button>
@@ -105,11 +113,15 @@ export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, on
                         <span className="block font-semibold">{order.product}</span>
                         <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
                         <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
+                          {workers(order.code) && <span className="block text-xs font-semibold sm:hidden">{workers(order.code)}</span>}
                       </>
                     )}
                   </th>
                   <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums sm:px-4 max-sm:hidden">{order.quantity} und</td>
                   <td className="px-3 py-3 tabular-nums sm:px-4 max-sm:hidden">{formatDate(order.due)}</td>
+                  <td className="px-3 py-3 sm:px-4 max-sm:hidden">
+                    {workers(order.code) || <span className="text-fg-muted">{order.status === "done" ? "—" : "Sin asignar"}</span>}
+                  </td>
                   <td className="px-3 py-3 sm:px-4">
                     {onStatus ? (
                       <StatusSwitch order={order} onChange={(status) => onStatus(order, status)} />

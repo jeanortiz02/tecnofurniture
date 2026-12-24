@@ -5,6 +5,7 @@ export type Role = keyof typeof roles;
 const grants = {
   "orders.manage": ["supervisor"],
   "orders.status": ["supervisor", "operario"],
+  "orders.comment": ["supervisor", "operario", "almacen"],
   "planning.manage": ["supervisor"],
   "resources.manage": ["supervisor"],
   "inventory.manage": ["supervisor", "almacen"],

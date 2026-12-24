@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Icon } from "@/shared/icons";
 import { PageHeader } from "@/shared/layout/page-header";
 import { OrderTable } from "@/features/orders/components/order-table";
+import { WorkloadChart } from "@/features/dashboard/components/workload-chart";
 import { useWorkshop } from "@/features/workshop/store";
 import { buttonClass } from "@/shared/ui/button";
 import { Card } from "@/shared/ui/card";
@@ -12,6 +14,7 @@ import { StockMeter } from "@/shared/ui/stock-meter";
 
 export function Dashboard() {
   const { orders, stock, finished, can } = useWorkshop();
+  const router = useRouter();
   const count = (status: string) => String(orders.filter((order) => order.status === status).length);
   const units = finished.reduce((total, item) => total + item.quantity, 0);
   const low = stock.filter((item) => item.quantity <= item.minimum);
@@ -43,9 +46,10 @@ export function Dashboard() {
           </div>
         </Card>
       )}
+      <WorkloadChart />
       <section className="space-y-3">
         <h2 className="font-display text-xl">Órdenes abiertas</h2>
-        <OrderTable orders={orders.filter((order) => order.status !== "done")} />
+        <OrderTable orders={orders.filter((order) => order.status !== "done")} onOpen={(order) => router.push(`/ordenes/${order.code}`)} />
       </section>
     </div>
   );

@@ -16,6 +16,7 @@ const columns: Record<Collection, Record<string, string>> = {
   schedule: { code: "code", date: "date" },
   finished: { code: "code", product: "product", quantity: "quantity" },
   suppliers: { id: "id", name: "name", contact: "contact", phone: "phone", email: "email", supplies: "supplies" },
+  comments: { id: "id", code: "code", author: "author", text: "body", createdAt: "created_at" },
   reports: { id: "id", type: "type", from: "from_date", to: "to_date", createdAt: "created_at", createdBy: "created_by", columns: "col_names", rows: "data_rows" },
 };
 const names = Object.keys(columns) as Collection[];
@@ -38,6 +39,8 @@ export async function readState(db: Db): Promise<WorkshopState> {
     planned: Object.fromEntries(data.schedule.map((row: { code: string; date: string }) => [row.code, row.date])),
     finished: data.finished,
     suppliers: data.suppliers,
+    comments: data.comments,
+    lastComment: data.counters.lastComment ?? 0,
     reports: data.reports.map((r: WorkshopState["reports"][number]) => ({ ...r, from: r.from ?? "", to: r.to ?? "" })),
     lastOrder: data.counters.lastOrder ?? 0,
     lastSupplier: data.counters.lastSupplier ?? 0,
@@ -82,7 +85,7 @@ export async function writeChanges(db: Db, previous: WorkshopState, next: Worksh
     if (collections[table].newestFirst) own.reverse();
     for (const change of own) await save(db, change);
   }
-  for (const counter of ["lastOrder", "lastSupplier", "lastReport"] as const) {
+  for (const counter of ["lastOrder", "lastSupplier", "lastReport", "lastComment"] as const) {
     await db.query("INSERT INTO counters (name, value) VALUES ($1, $2) ON CONFLICT (name) DO UPDATE SET value = EXCLUDED.value", [counter, next[counter]]);
   }
   return changes;

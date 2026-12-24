@@ -158,8 +158,27 @@ const handlers: Record<string, Handler> = {
     const target = findOrder(s, c.code);
     const planned = { ...s.planned };
     delete planned[target.code];
-    return { orders: s.orders.filter((o) => o !== target), planned, assignments: s.assignments.filter((a) => a.code !== target.code) };
+    return {
+      orders: s.orders.filter((o) => o !== target),
+      planned,
+      assignments: s.assignments.filter((a) => a.code !== target.code),
+      comments: s.comments.filter((item) => item.code !== target.code),
+    };
   }],
+
+  // El autor y la hora los pone el servidor, nunca el navegador.
+  "comment.add": ["orders.comment", (s, c, actor) => {
+    room(s.comments, 5000);
+    const comment = {
+      id: code("CM", s.lastComment + 1),
+      code: findOrder(s, c.code).code,
+      author: actor.name,
+      text: text(c.text, "Comentario", 500),
+      createdAt: actor.now.toISOString(),
+    };
+    return { comments: [...s.comments, comment], lastComment: s.lastComment + 1 };
+  }],
+  "comment.remove": ["orders.manage", (s, c) => ({ comments: s.comments.filter((item) => item.id !== c.id) })],
 
   "plan.set": ["planning.manage", (s, c) => ({ planned: { ...s.planned, [findOrder(s, c.code).code]: date(c.date) } })],
   "plan.remove": ["planning.manage", (s, c) => {

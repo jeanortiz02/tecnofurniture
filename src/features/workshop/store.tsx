@@ -157,6 +157,8 @@ function useWorkshopState(initial: WorkshopState | undefined, user: CurrentUser,
       const result = await dispatch({ type: "report.generate", reportType, from, to });
       return result?.ok ? result.state.reports[0]?.id : undefined;
     },
+    addComment: (code: string, text: string) => void dispatch({ type: "comment.add", code, text }),
+    removeComment: (id: string) => void dispatch({ type: "comment.remove", id }),
     removeReport: (id: string) => void dispatch({ type: "report.remove", id }),
   };
 }
