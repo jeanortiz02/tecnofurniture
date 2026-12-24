@@ -80,7 +80,7 @@ Juego propio en `src/shared/icons.tsx`: retícula 24, trazo 1.5, extremos redond
 
 | Patrón | Cómo |
 |---|---|
-| Menú | Blanco, en tres bloques con margen: Taller, Almacén y Gestión. Abajo, nombre y rol sin caja, «Cambiar contraseña» y «Cerrar sesión». En el teléfono, barra inferior deslizable |
+| Menú | Blanco, en tres bloques con margen: Taller, Almacén y Gestión. Abajo, «Mostrar solo iconos» y «Cerrar sesión» (con texto si está abierto), y bajo un divisor el nombre y rol sin caja con el candado de «Cambiar contraseña» al lado. En el teléfono, barra inferior deslizable. En escritorio se puede dejar abierto o en «Solo iconos»: se despliega encima del contenido al pasar el ratón o enfocar con el teclado, y se cierra al salir o con Escape |
 | Título | `<PageHeader>`: banda espresso con el botón principal en claro |
 | Indicadores | `<StatCard href>`: toda la tarjeta abre la lista que resume, con una flecha |
 | Tablas | Encabezado espresso, cantidades a la derecha, quién tiene cada orden y con qué máquina, la fila entera abre el detalle |

@@ -6,21 +6,25 @@ type LogoProps = {
   className?: string;
   /** Color de la segunda pieza; sobre fondos oscuros usa text-caramel. */
   accent?: string;
+  /** Solo el isotipo, para espacios estrechos. */
+  mark?: boolean;
 };
 
-export function Logo({ className = "h-7", accent = "text-accent" }: LogoProps) {
+export function Logo({ className = "h-7", accent = "text-accent", mark = false }: LogoProps) {
   return (
-    <svg viewBox="-2 0 260 32" role="img" aria-label="TecnoFurniture" fill="currentColor" className={`w-auto ${className}`}>
+    <svg viewBox={mark ? "0 0 32 32" : "-2 0 260 32"} role="img" aria-label="TecnoFurniture" fill="currentColor" className={`w-auto ${className}`}>
       <path d="M2 2H30V20H23V9H9V30H2z" />
       <path d="M13 13H19V23H30V30H13z" className={`fill-current ${accent}`} />
-      <path
-        d={word}
-        transform="translate(40 1)"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2.4}
-        strokeLinecap="square"
-      />
+      {!mark && (
+        <path
+          d={word}
+          transform="translate(40 1)"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2.4}
+          strokeLinecap="square"
+        />
+      )}
     </svg>
   );
 }

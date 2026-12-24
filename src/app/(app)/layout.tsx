@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { visibleState } from "@/features/workshop/state";
@@ -6,6 +7,7 @@ import { getUser } from "@/server/auth";
 import { isDatabaseConfigured } from "@/server/db";
 import { loadState } from "@/server/workshop";
 import { AppShell } from "@/shared/layout/app-shell";
+import { menuCookie } from "@/shared/layout/menu-cookie";
 import { LoadingState } from "@/shared/ui/states";
 
 function Setup({ title, help }: { title: string; help: string }) {
@@ -31,10 +33,11 @@ async function Session({ children }: { children: React.ReactNode }) {
   });
   if (!loaded) return <Setup title="La base de datos no está al día" help="Ejecuta «npm run db:setup» y recarga la página." />;
   const { version, state } = loaded;
+  const compactMenu = (await cookies()).get(menuCookie)?.value === "1";
 
   return (
     <WorkshopProvider key={user.id} live version={version} initial={visibleState(state, user.role)} user={{ name: user.name, role: user.role }}>
-      <AppShell>{children}</AppShell>
+      <AppShell compactMenu={compactMenu}>{children}</AppShell>
     </WorkshopProvider>
   );
 }
