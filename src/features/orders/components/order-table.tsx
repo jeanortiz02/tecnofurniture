@@ -30,11 +30,7 @@ type OrderTableProps = {
 export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, onStatus }: OrderTableProps) {
   const [query, setQuery] = useState("");
   const { assignments } = useWorkshop();
-  const workers = (code: string) =>
-    assignments
-      .filter((item) => item.code === code)
-      .map((item) => item.person)
-      .join(", ");
+  const assigned = (code: string) => assignments.filter((item) => item.code === code);
   const [status, setStatus] = useState<string>(initialStatus ?? "all");
 
   const text = query.trim().toLowerCase();
@@ -104,7 +100,11 @@ export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, on
                           <span className="block font-semibold underline-offset-4 group-hover/row:text-accent group-hover/row:underline group-focus-visible:underline">{order.product}</span>
                           <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
                           <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
-                          {workers(order.code) && <span className="block text-xs font-semibold sm:hidden">{workers(order.code)}</span>}
+                          {assigned(order.code).map((item) => (
+                            <span key={item.person} className="block text-xs font-semibold sm:hidden">
+                              {item.person} · {item.machine}
+                            </span>
+                          ))}
                         </span>
                         <Icon name="arrow" className="size-4 text-accent transition-transform duration-300 ease-calm group-hover/row:translate-x-1.5" />
                       </button>
@@ -113,14 +113,24 @@ export function OrderTable({ orders, initialStatus, onOpen, onEdit, onDelete, on
                         <span className="block font-semibold">{order.product}</span>
                         <span className="block font-mono text-xs text-fg-muted">{order.code}</span>
                         <span className="block text-xs text-fg-muted sm:hidden">{order.quantity} und · {formatDate(order.due)}</span>
-                          {workers(order.code) && <span className="block text-xs font-semibold sm:hidden">{workers(order.code)}</span>}
+                          {assigned(order.code).map((item) => (
+                            <span key={item.person} className="block text-xs font-semibold sm:hidden">
+                              {item.person} · {item.machine}
+                            </span>
+                          ))}
                       </>
                     )}
                   </th>
                   <td className="whitespace-nowrap px-3 py-3 text-right tabular-nums sm:px-4 max-sm:hidden">{order.quantity} und</td>
                   <td className="px-3 py-3 tabular-nums sm:px-4 max-sm:hidden">{formatDate(order.due)}</td>
                   <td className="px-3 py-3 sm:px-4 max-sm:hidden">
-                    {workers(order.code) || <span className="text-fg-muted">{order.status === "done" ? "—" : "Sin asignar"}</span>}
+                    {assigned(order.code).map((item) => (
+                      <span key={item.person} className="block">
+                        <span className="block">{item.person}</span>
+                        <span className="block text-xs text-fg-muted">{item.machine}</span>
+                      </span>
+                    ))}
+                    {assigned(order.code).length === 0 && <span className="text-fg-muted">{order.status === "done" ? "—" : "Sin asignar"}</span>}
                   </td>
                   <td className="px-3 py-3 sm:px-4">
                     {onStatus ? (
